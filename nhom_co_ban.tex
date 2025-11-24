@@ -1,0 +1,52 @@
+\section{Nhóm cơ bản}
+\begin{definition}
+    Không gian topo $X$ được gọi là \textit{co rút được} nếu nó đồng luân với không gian topo chỉ có một điểm.
+\end{definition}
+\begin{proposition}
+    Không gian topo $X$ khác rỗng co rút được khi và chỉ khi nó thoả mãn một trong hai điều kiện sau
+    \begin{enumerate}
+        \item Với mọi không gian topo $Y$ thì $\#[Y,X]=1$.
+        \item Ánh xạ đồng nhất $\id_X $ tương đương đồng luân với ánh xạ $ f_{x_0}$ với $f_{x_0}:X\to X, x\mapsto x_0$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Đầu tiên ta có nhận xét, nếu hai không gian $X$ và $Y$ là tương đương đồng luân thì tồn tại các ánh xạ liên tục $f:X\to Y$ và $g:Y\to X$ mà $g\circ f \simeq \id_X$ và $f\circ g \simeq \id_Y$. Từ đó dẫn đến một song ánh từ $[Z,X]$ đến $[Z,Y]$ với mọi không gian topo $Z$. Thật vậy, các tương ứng  
+    \[\overline{f}:[Z,X]\to [Z,Y], [\phi] \mapsto \overline{f}[\phi]:=[f\circ \phi]\]
+    \[\overline{g}:[Z,Y]\to [Z,X], [\psi] \mapsto \overline{g}[\psi]:=[g\circ \psi]\]
+    được định nghĩa tốt và là các ánh xạ ngược của nhau vì 
+    \[\overline{g}\overline{f}[\phi]=\overline{g}[f\circ \phi]=[g\circ (f\circ \phi)]=[(g\circ f)\circ \phi]=[\id_X\circ \phi]=[\phi].\]
+    \[\overline{f}\overline{g}[\psi]=\overline{f}[g\circ \psi]=[f\circ (g\circ \psi)]=[(f\circ g)\circ \psi]=[\id_Y\circ \psi]=[\psi].\]
+    
+    (nhắc lại, ở trên ta sử dụng tính chất: nếu $f,f':X\to Y,~f\simeq f'$ và $g,g':Y\to Z,~g\simeq g'$ là các ánh xạ liên tục thì $g\circ f\simeq g'\circ f'$).
+    
+    Bây giờ, nếu $X$ là một không gian co rút được thì $X\simeq \{pt\}$, như thế theo nhận xét trên, với mọi không gian topo $Y$ thì tồn tại một song ánh giữa $[Y,\{pt\}]$ và $[Y,X]$. Mặt khác, chỉ có một ánh xạ liên tục từ $Y$ vào $\{pt\}$. Do đó $\#[Y,X]=\#[Y,\{pt\}]=1$.
+
+    Tiếp theo, nếu với mọi không gian topo $Y$ ta đều có $\#[Y,X]=1$ thì nói riêng $\#[X,X]=1$. Vì thế ta thu được $[\id_X]=[f_{x_0}]$ hay $\id_X\simeq f_{x_0}$.
+
+    Cuối cùng, nếu $\id_X\simeq f_{x_0}$, ta xét các ánh xạ liên tục 
+    \[\phi: X\to \{pt\}, x\mapsto pt,\quad \psi:\{pt\}\to X, pt\mapsto x_0\]
+    thoả mãn $\psi\circ \phi = f_{x_0}\simeq \id_X$ và $\phi \circ \psi = \id_{\{pt\}}$. Nghĩa là $X\simeq \{pt\}$.
+\end{proof}
+\begin{exercise}[1.1]
+    Chứng minh rằng nếu $X$ co rút được thì $\pi_1(X,x_0) \cong 0$.
+\end{exercise}
+\begin{solution}
+    Vì $X$ co rút được nên $\id_X \simeq f_{x_0}$, nghĩa là tồn tại ánh xạ liên tục \[H:X\times I \to X \text{ mà } H(x,0)=\id_X(x)=x,~H(x,1)=f_{x_0}(x)=x_0, H(x_0,t)=x_0~\forall t \in I.\]
+    Khi đó, với mọi $[w]\in \pi_1(X,x_0)$, ta xét ánh xạ liên tục \[h: I\times I \to X,~h(s,t):=H(w(s),t)\] 
+    thoả mãn 
+    \begin{itemize}
+        \item $h(s,0)=H(w(s),0)=w(s)$
+        \item $h(s,1)=H(w(s),1)=x_0=\varepsilon_{x_0}(s)$
+        \item $h(0,t)=H(w(0),t)=H(x_0,t)=x_0=H(w(1),t)=h(1,t)~\forall t\in I$.
+    \end{itemize}
+    Như vậy, $w \simeq \varepsilon_{x_0} \rel \partial I$. Hay nói cách khác, $[w]=[\varepsilon_{x_0}]$ với mọi $[w]\in \pi_1(X,x_0)$. Vì vậy $\pi_1(X,x_0)= 0$.
+\end{solution}
+\begin{exercise} [1.2]
+    Cho $X$ là một không gian rời rạc. Tính $\pi_1(X,x_0)$.
+\end{exercise}
+\begin{solution}
+    Trước tiên ta có nhận xét mọi ánh xạ liên tục từ không gian liên thông $A$ vào không gian topo rời rạc $X$ phải là ánh xạ hằng. Thật vậy, giả sử phản chứng tồn tại $f: A \to X$ liên tục nhưng có $a, b \in A$ thoả mãn $f(a)\neq f(b)$. Vì $X$ là không gian topo rời rạc nên $U=\{f(a)\}\ni f(a)$ và $V=X\setminus \{f(a)\}\ni f(b)$ là các tập mở rời nhau trong $X$. Do $f$ liên tục nên $f^{-1}(U)$ và $f^{-1}(V)$ là các tập mở khác rỗng trong $A$ thoả mãn $f^{-1}(U) \cup f^{-1}(V)=f^{-1}(U \cup V)=f^{-1}(X)=A$ và $f^{-1}(U) \cap f^{-1}(V)=f^{-1}(U \cap V)=\emptyset$, mâu thuẫn với sự kiện $A$ là liên thông.
+
+    Vì vậy, với $A=[0,1]$ là một không gian topo liên thông ta có mọi ánh xạ liên tục $f:[0,1]\to X$ đều là hàm hằng. Bây giờ, xét $[w] \in \pi_1(X,x_0)$ thì $w:I\to X$ liên tục và $w(0)=w(1)=x_0$, do đó với nhận xét trên thì $w(s)=x_0=\varepsilon_{x_0}(s)~\forall s\in I$. Vì vậy $\pi_1(X,x_0)=\{[\varepsilon_{x_0}]\}\cong 0$.
+\end{solution}

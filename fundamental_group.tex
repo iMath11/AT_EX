@@ -1,0 +1,137 @@
+
+\section{Nhóm cơ bản}
+\subsection{Đồng luân đường (Path Homotopy)}
+Ta nói hai đường $\alpha, \beta: I \to X$ là các đường đồng luân khi $\alpha \simeq \beta \rel \partial I$, ta có thể ký hiệu bởi $\alpha\cong \beta$. Do đó một phép đồng luân $H:\alpha\cong \beta$ giữa hai đường $\alpha,\beta$ là một ánh xạ liên tục $H:I\times I\to X$ thoả mãn với mọi $s,t\in I$ thì 
+\begin{itemize}
+    \item $H(s,0)=\alpha(s),\quad H(s,1)=\beta(s)$.
+    \item $H(0,t)=\alpha(0)=\beta(0)$.
+    \item $H(1,t)=\alpha(1)=\beta(1)$.
+\end{itemize}
+Nói riêng, nếu $\alpha, \beta$ là các đường cong đóng đồng luân với nhau thì $H(0,t)=H(1,t)=x_0=\alpha(0)=\alpha(1)=\beta(0)=\beta(1)$.
+
+\begin{example}
+    Với $X$ là một tập con lồi của không gian vector định chuẩn. Nếu $\alpha,\beta:I\to X$ là hai đường cong đóng chung điểm cuối thì $\alpha \cong \beta$ vì tồn tại phép đồng luân $H:I\times I\to X$ xác định bởi $H(s,t)=(1-t)\alpha(s)+t\beta(s)$.
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 3.png}
+    \end{figure}
+\end{example}
+\begin{example}
+    Hai đường đóng $\alpha, \beta: I \to X$ được gọi là đồng luân tự do nếu tồn tại một ánh xạ liên tục $H:I\times I \to X$ thoả mãn $H(s,0)=\alpha(s), H(s,1)=\beta(s)$ và $H(0,t)=H(1,t)$ với mọi $s,t\in I$. Tức với mọi $t\in I$ thì đường cong $H_t:I\to X, H_t(s)=H(s,t)$ là đóng.
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 4.png}
+    \end{figure}
+\end{example}
+\subsection{Phép toán nối các đường}
+Giả sử $\alpha,\beta:I\to X$ là hai đường trong $X$ thoả mãn $\alpha(1)=\beta(0)$. Khi đó tích của chúng, kí hiệu $\alpha*\beta:I\to X$ được định nghĩa bởi 
+\[(\alpha*\beta)(s)=
+\begin{cases}
+    \alpha(2s),\quad s\in [0,1/2]\\
+    \beta(2s-1),\quad s\in [1/2,1]
+\end{cases}\]
+Đường cong ngược của đường $\alpha:I\to X$ là $\alpha^{-1}:I\to X, s\mapsto \alpha(1-s)$.
+\begin{remark}
+    Ký hiệu $e_x:I\to X, s\mapsto x$ và $\varepsilon_x=[e_x]$ là lớp tương đương đồng luân của nó.
+\end{remark}
+\begin{proposition}
+    Nếu $\alpha\cong \alpha'$ và $\beta\cong \beta'$ thì $\alpha*\beta\cong \alpha'*\beta'$ và $\alpha^{-1}\cong (\alpha')^{-1}$.
+\end{proposition}
+\begin{proof}
+    Giả sử $H:\alpha \simeq \alpha'$ và $K:\beta\simeq \beta'$, ta định nghĩa $L:I\times I \to X$ bởi
+    \[L(s,t)=\begin{cases}
+        H(2s,t),\quad s\in [0,1/2], t\in I\\
+        K(2s-1,t),\quad s\in [1/2,1], t\in I
+    \end{cases}\]
+    Ta có $L(0,t)=H(0,t)=\alpha(1)=\beta(0)$ với mọi $t \in I$, tức $L$ được định nghĩa tốt và rõ ràng $L$ là liên tục. 
+
+    Tiếp theo $G(s,t)=H(1-s,t)$ là đồng luân giữa $\alpha^{-1}$ và $\alpha'^{-1}$.
+\end{proof}
+Từ mệnh đề trên cho ta kết quả quan trọng là 
+\[[\alpha]*[\beta]=[\alpha*\beta]\]
+\subsection{Nhóm cơ bản}
+Kí hiệu $\pi_1(X,x_0)=\{[\gamma]: \gamma:I\to X, \gamma(0)=\gamma(1)=x_0, \gamma \text{ liên tục }\}$ là một nhóm với phép toán là phép nối đường ở trên.
+\begin{proposition}
+    Nếu $x_0$ và $x_1$ thuộc cùng một thành phần liên thông đường trong $X$ thì $\pi_1(X,x_0)$ và $\pi_1(X,x_1)$ là đẳng cấu nhóm. Hơn nữa, mỗi lớp tương đương đồng luân $[\gamma]$ các đường nối $x_0$ với $x_1$ cảm sinh một đẳng câú $\overline{\gamma}:\pi_1(X,x_1)\to \pi_1(X,x_0), \overline{\gamma}(\alpha)=\gamma\alpha\gamma^{-1}$.
+\end{proposition}
+\begin{proof}
+    Giả sử $\gamma=[c]$ là lớp tương đương đồng luân của đường $c:I\to X$ nối $x_0$ với $x_1$. Khi đó với $\alpha=[a]\in\pi_1(X,x_1)$ thì $\gamma\alpha\gamma^{-1}\in \pi_1(X,x_0)$. Hơn nữa, $\gamma(\alpha\beta)\gamma^{-1}=(\gamma\alpha\gamma^{-1})(\gamma\beta\gamma^{-1})$ nên $\overline{\gamma}:\pi_1(X,x_1)\to \pi_1(X,x_0), \alpha\mapsto \gamma\alpha\gamma^{-1}$ là một đồng cấu nhóm. Hơn nữa $\overline{\gamma}$ có nghịch đảo là ánh xạ $\pi_1(X,x_0)\to \pi_1(X,x_1), \alpha\mapsto \gamma^{-1}\alpha\gamma$, nói cách khác $\overline{\gamma}$ là một đẳng cấu nhóm.
+\end{proof}
+\begin{corollary}
+    Nếu $X$ là liên thông đường thì với mỗi hai điểm gốc $x_0,x_1\in X$ thì các nhóm cơ bản $\pi_1(X,x_0)\cong \pi_1(X,x_1)$.
+\end{corollary}
+\subsection{Đồng cấu cảm sinh}
+Một ánh xạ liên tục $f:X\to Y$ cảm sinh một đồng cấu
+\[f_{\#}:\pi_1(X,x_0)\to \pi_1(Y,y_0), \alpha = [a]\mapsto [f\circ a], y_0=f(x_0)\]
+Vì nếu $a\cong a'$ thì $f\circ a\cong f\circ a'$ nên $f$ được định nghĩa tốt. Hơn nữa, $f\circ (a*b)=(f\circ a)*(f\circ b)$ vì 
+\begin{itemize}
+    \item $(a*b)(s)=\begin{cases}
+        a(2s),\quad s\in [0,1/2]\\
+        b(2s-1),\quad s\in [1/2,1]
+    \end{cases}$
+
+    \item $(f\circ(a*b))(s)=\begin{cases}
+        f(a(2s))=(f\circ a)(2s),\quad s\in [0,1/2]\\
+        f(b(2s-1))=(f\circ b)(2s-1),\quad s\in [1/2,1]
+    \end{cases}$
+    \item Đây chính là định nghĩa của $(f\circ a)*(f\circ b)$.
+\end{itemize}
+Từ đó ta có $f_{\#}(\alpha*\beta)=f_{\#}(\alpha)*f_{\#}(\beta)$, hay nói cách khác $f_{\#}$ chính là một đồng cấu nhóm.
+
+Bây giờ cho trước hai ánh xạ liên tục $f:X\to Y$ và $g:Y\to Z$, khi đó ta có các đồng cấu cảm sinh là 
+\[f_{\#}:\pi_1(X,x_0)\to \pi_1(Y,y_0),\quad g_{\#}:\pi_1(Y,y_0)\to \pi_1(Z,z_0)\]
+với $y_0=f(x_0)$ và $z_0=g(y_0)$. Rõ ràng $(g\circ f)_{\#}=g_{\#}\circ f_{\#}$. Cuối cùng, nếu $\id:X\to X$ là ánh xạ đồng nhất thì $\id_{\#}:\pi_1(X,x_0)\to \pi_1(X,x_0)$ là đồng cấu đồng nhất.
+
+\begin{proposition}
+    Xét hai đường đóng $a,b:I\to X$ với các điểm gốc tương ứng $x_0,y_0$. Khi đó $a$ và $b$ là đồng luân tự do nếu và chỉ nêú tồn tại một đường $c:I\to X$ nối $x_0$ đến $y_0$ thoả mãn $a\cong (c*b)*c^{-1}$.
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 5.png}
+    \end{figure}
+\end{proposition}
+\begin{corollary}
+    Nếu một đường cong đóng $a:I\to X$ có gốc tại $x_0$ đồng luân tự do với ánh xạ hằng thì $a\cong \varepsilon_{x_0}$.
+\end{corollary}
+\begin{corollary}
+    Xét hai đường cong đóng $a,b:I\to X$ có gốc tại $x_0$. Đặt $\alpha=[a],\beta=[b]$. Khi đó $a$ và $b$ là đồng luân tự do nếu và chỉ nếu $\alpha$ và $\beta$ là các phần tử liên hợp của nhóm $\pi_1(X,x_0)$.
+\end{corollary}
+\begin{corollary}
+    Xét hai ánh xạ liên tục đồng luân là $f,g:X\to Y$. Khi đó $f_{\#}=\overline{\gamma}\circ g_{\#}$.
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.3\linewidth]{figure 7.png}
+    \end{figure}
+\end{corollary}
+\begin{proposition}
+    Nếu hai không gian topo liên thông đường $X,Y$ cùng kiểu đồng luân thì các nhóm cơ bản của chúng là đẳng cấu với nhau.
+\end{proposition}
+\begin{proof}
+    Xét hai ánh xạ $f:X\to Y, g:Y\to X$ thoả mãn $g\circ f\simeq \id_X$ và $f\circ g\simeq \id_Y$. Lấy một điểm $x_0\in X$ và đặt $y_0=f(x_0), x_1=g(y_0)=(g\circ f)(x_0), y_1 = f(x_1)=(f\circ g)(y_0)$. Đặt $f^0_{\#}:\pi_1(X,x_0)\to \pi_1(Y,y_0),~f^1_{\#}:\pi_1(X,x_1)\to \pi_1(Y,y_1)$ và $g_{\#}:\pi_1(Y,y_0)\to \pi_1(X,x_1)$ là các đồng cấu nhóm cảm sinh từ $f$ và $g$. Ta có sơ đồ giao hoán sau
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 8.png}
+    \end{figure}
+\end{proof}
+\begin{corollary}
+    Nhóm cơ bản của một không gian co rút được chỉ có một phần tử.
+\end{corollary}
+
+\subsection{Nhóm cơ bản và các ánh xạ từ $S^1$ đến $X$}
+\begin{remark}
+    Nhắc lại rằng nếu $K,L\subset \R^m$ là các tập compact và $\varphi:K\to L$ liên tục và toàn ánh thì ánh xạ $g:L\to X$ là liên tục nếu và chỉ nếu $g\circ \varphi:K\to X$ là liên tục. 
+\end{remark}
+Xét ánh xạ toàn ánh liên tục $\varepsilon_0:I\to S^1, t\mapsto e^{2i\pi t} \equiv (\cos(2\pi t), \sin(2\pi t))$.
+Vì $I$ là compact và $S^1$ là Haussdorff nên $\varepsilon_0$, dẫn đến ánh xạ $\overline{f}:S^1\to X$ là liên tục nếu và chỉ nếu ánh xạ $f=\overline{f}\circ \varepsilon:I\to X$ là liên tục. Một đường cong $f:I\to X$ có thể viết dưới dạng $f=\overline{f}\circ \varepsilon_0$ nếu và chỉ nếu nó là đóng. Thật vậy ta có tương ứng $\overline{f}\mapsto f= \overline{f}\circ \varepsilon_0$ định nghĩa một song ánh giữa các đường cong đóng trong $X$ và các ánh xạ liên tục từ $S^1$ vào $X$.
+
+Tương tự, xét ánh xạ toàn ánh liên tục $\xi:I\times I\to S^1\times I, (s,t)\mapsto (\varepsilon_0(s),t)$. Khi đó tồn tại một song ánh giữa phép đồng luân $\overline{H}:S^1\times I\to X$ và đồng luân tự do của các đường cong đóng $H=\overline{H}\circ \xi:I\times I\to X$. Đường cong đóng $a=\overline{a}\circ \varepsilon_0$ và $b=\overline{b}\circ \varepsilon_0$ là đồng luân tự do nếu và chỉ nếu các ánh xạ tương ứng $\overline{a},\overline{b}:S^1\to X$ là đồng luân.
+
+Cuối cùng, xét điểm $e_1=(1,0)\in S^1$ như là một điểm gốc. Với $x_0\in X$ cố định, các đường cong đóng $a,b:I\to X$ có gốc tại $x_0$ thoả mãn $a\cong b$ khi và chỉ khi $\overline{a},\overline{b}:(S^1,e_1)\to (X,x_0)$ là các ánh xạ đồng luân.
+\newpage
+\begin{remark}
+Khi ta mô tả $\pi_1(X,x_0)$ như là một họ các lớp tương đương của các ánh xạ $\overline{a}:(S^1,e_1)\to (X,x_0)$, các đồng luân có $S^1\times I$ là tập nguồn thay vì $I\times I$.
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figure 9.png}
+\end{figure}
+\end{remark}
+

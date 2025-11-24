@@ -1,0 +1,564 @@
+\section{Bài tập đồng điều kì dị}
+% \begin{definition}
+% Cho bộ ba không gian $B \subset A \subset X$ 
+% $(X,A,B)$. Inclusion $i$ and projection $j$ define an exact sequence of chain maps
+% \[
+% 0 \;\longrightarrow\; S(A,B) \;\xrightarrow{i}\; S(X,B) 
+% \;\xrightarrow{j}\; S(X,A) \;\longrightarrow\; 0.
+% \]
+% The resulting exact sequence
+% \begin{equation}\label{eq:triple-sequence}
+% \cdots \;\longrightarrow\; H_{q+1}(A,B) 
+% \xrightarrow{i_*}\; H_{q+1}(X,B)
+% \xrightarrow{j_*}\; H_{q+1}(X,A)
+% \xrightarrow{\partial_*}\; H_q(A,B)
+% \xrightarrow{i_*}\; H_q(X,B)
+% \xrightarrow{j_*}\; \cdots
+% \end{equation}
+% is called the \emph{homology sequence of the triple} $(X,A,B)$. 
+
+% For $B = \varnothing$ it reduces to the long exact sequence of a pair.
+% \end{definition}
+\begin{exercise}[3.5]\cite{Dold}
+\begin{enumerate}
+\item Nếu bộ ba không gian $(X,A,B)$ thì đồng cấu nối
+\[
+\partial_* : H_{q+1}(X,A) \longrightarrow H_q(A,B)
+\]
+chính là hợp thành của
+\[
+H_{q+1}(X,A) \;\xrightarrow{\;\partial'_* \;}\; H_q(A) 
+\;\xrightarrow{j_*}\; H_q(A,B),
+\]
+với $\partial'_* $ là đồng cấu nối của cặp không gian $(X,A)$.
+
+\item Nếu $B \subset A \subset X$ là một bộ ba không gian thoả mãn  
+$\imath_* : H_*(B) \cong H_*(A)$, thì
+\[
+j_* : H_*(X,B) \;\cong\; H_*(X,A).
+\]
+\end{enumerate}
+\end{exercise}
+\begin{proof}
+    \begin{enumerate}
+        \item Vì $A\subset X$ nên dãy khớp ngắn 
+    \begin{equation}
+        0\to S(A)\xrightarrow{i_A}S(X)\xrightarrow{\pi_A}S(X,A)\to 0
+    \end{equation}
+    có đồng cấu nối
+    \[\partial_*':H_{q+1}(X,A)\to H_qA.\]
+    Mặt khác, $S(B)\subset S(A) \subset S(X)$ nên 
+    \[S(X,A)=S(X)/S(A)\cong \dfrac{S(X)/S(B)}{S(A)/S(B)} = S(X,B)/S(A,B).\]
+    Từ đó ta có dãy khớp
+    \[0\to S(A,B)\xrightarrow{i}S(X,B)\xrightarrow{j}S(X,A)\to 0\]
+    cảm sinh đồng cấu nối 
+    \[\partial_*:H_{q+1}(X,A)\to H_q(A,B)\]
+    Xét các phép chiếu
+    \[\rho: S(A)\to S(A)/S(B)=S(A,B)\text{ và } \pi_B:S(X)\to S(X)/S(B)=S(X,B)\]
+    thoả mãn
+    \[\pi_B\circ i_A = i\circ \rho \text{ và } j \circ \pi_B = \pi_A.\]
+    Từ đó, ta có biểu đồ giao hoán
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 14.png}
+    \end{figure}
+
+    Từ đó, nhờ tính tự nhiên của đồng cấu nối ta thu được biểu đồ giao hoán
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.4\linewidth]{figure 15.png}
+    \end{figure}
+    
+    nghĩa là $\partial_*=\rho_*\circ \partial'_*$.
+
+    \item Giả sử $B\subset A \subset X$ và $\imath_*:HB\cong HA$. Ta cần chỉ ra
+    \[j_*:H_q(X,B)\cong H_q(X,A)~\forall q.\]
+    Dãy khớp tương ứng với cặp $(A,B)$
+    \[0\to S(B)\xrightarrow{\imath}S(A)\xrightarrow{\rho}S(A,B)\]
+    cảm sinh dãy khớp dài
+    \[\cdots \to H_qB \xrightarrow{\imath_*}H_qA\xrightarrow{\rho_*}H_q(A,B)\xrightarrow{\partial}H_{q-1}B\to\cdots\]
+    với $\partial$ là đồng cấu nối cảm sinh của dãy khớp ngắn của cặp $(A,B)$.
+
+    Vì $\imath_*:H_qB\to H_qA$ là đẳng cấu với mọi $q$ nên 
+    \[\ker(\rho_*)=\im(\imath_*)=H_qA.\]
+    Suy ra 
+    \[H_q(A,B)=0\text{ với mọi }q.\]
+    Kết hợp với dãy khớp dài cảm sinh của bộ $(X,A,B)$
+    \[\cdots \to H_{q}(A,B)\xrightarrow{i_*}H_q(X,B)\xrightarrow{j_*}H_q(X,A)\xrightarrow{\partial_*}H_{q-1}(A,B)\xrightarrow{i_*}H_{q-1}(X,B)\to \cdots\]
+    tại mỗi $q$ ta thu được dãy khớp
+    \[0\to H_q(X,B)\xrightarrow{j_*}H_q(X,A)\to 0.\]
+    Điều này xảy ra khi và chỉ khi $j_*$ là một đẳng cấu, tức với mọi $q$ ta có
+    \[j_*:H_q(X,B)\cong H_q(X,A).\]
+    \end{enumerate}
+\end{proof}
+
+\section{Các trường hợp đặc biệt}
+\begin{proposition}[4.1]
+    Cho $P=\{*\}$ là không gian chỉ gồm 1 điểm. Tính $H_qP$ với mọi $q$.
+\end{proposition}
+\begin{proof}
+    Với mỗi $q\geq 0$ có duy nhất một $q-$đơn hình kì dị của $P$ lá
+    \[\sigma_q:\Delta_q \to P, e^i\mapsto *.\]
+    Từ đó
+    \[S_qP=\Z\sigma_q\cong \Z.\]
+    Mặt khác, với mỗi $\varepsilon_q^j:\Delta_{q-1}\to \Delta_q$ thì $\sigma_q\circ \varepsilon_q^j:\Delta_{q-1}\to P$ cũng là một $q-$đơn hình kì dị của $P$. 
+
+    Dẫn đến $\sigma_{q-1}=\sigma_q\circ \varepsilon_q^j$ với mọi $j\in \overline{0,q}$.
+
+    Xét các toán tử biên $\partial_q:S_qP=\Z\sigma_q\to S_{q-1}P=\Z\sigma_{q-1}$ ta có
+    \[\partial_q(\sigma_q)=\sum_{j=0}^{q}(-1)^j(\sigma_q\circ \varepsilon_q^j)=\sum_{j=0}^{q}(-1)^j\sigma_{q-1}=\sigma_{q-1}\sum_{j=0}^{q}(-1)^j=\begin{cases}
+        \sigma_{q-1} &\text{ nếu } 2\mid q\\
+        0 &\text{ nếu } 2\nmid q.
+    \end{cases}\]
+    % Nói cách khác
+    % \[\partial_q \begin{cases}
+    %     \id &\text{ nếu } 2\mid q\\
+    %     0 &\text{ nếu } 2\nmid q.
+    % \end{cases}\]
+    Từ đó ta được
+    \begin{equation}
+        H_qP=\ker(\partial_q)/\im(\partial_{q+1})=\begin{cases}
+        \Z/0 \cong \Z &\text{ nếu } q=0\\
+        0/\im(\partial_{q+1})\cong 0 &\text{ nếu } 2\mid q, q>0\\
+        \Z/\Z\cong 0 &\text{ nếu } 2\nmid q, q>0.
+    \end{cases}
+    \end{equation}
+\end{proof}
+\begin{lemma}
+    Nếu $X$ có các thành phần liên thông $\{\pi_{\alpha}\}_{\alpha\in I}$ thì
+    \[H_0X\;\cong\;\bigoplus_{\alpha\in I}\mathbb{Z}\langle[\pi_\alpha]\rangle\]
+\end{lemma}
+\begin{proof}
+Vì mọi $0-$đơn hình đều là chu trình nên  
+\[Z_0X=S_0X,\quad 
+B_0X=\im(\partial:S_1X\to S_0X),\quad H_0X \;=\; Z_0X/B_0X
+\]
+Giả sử $x,y \in X$ nằm trong cùng một thành phần liên thông đường. 
+Khi đó tồn tại một đường liên tục
+\[
+  \sigma : [0,1] \longrightarrow X, 
+  \qquad \sigma(0)=x,\;\sigma(1)=y.
+\]
+
+Xem $[0,1] = \Delta^1$ là 1-simplex chuẩn, thì $\sigma$ chính là 
+một singular $1$-simplex $\sigma : \Delta^1 \to X$.
+
+Theo định nghĩa của biên,
+\[
+  \partial\sigma 
+  = \sigma \circ \varepsilon^0 - \sigma \circ \varepsilon^1,
+\]
+trong đó $\varepsilon^0 : \{0\}\hookrightarrow \Delta^1$, 
+$\varepsilon^1 : \{1\}\hookrightarrow \Delta^1$.
+
+Suy ra
+\[
+  \partial\sigma = [\sigma(1)] - [\sigma(0)] = [y] - [x].
+\]
+
+Vậy $y-x \in \operatorname{im}(\partial:S_1X\to S_0X) = B_0X$.
+
+Nếu mọi điểm thuộc cùng thành phần liên thông thì cùng thuộc một lớp trong$H_0X$. 
+
+Dẫn đến
+\[H_0(X)\;\cong\;\bigoplus_{\alpha}\mathbb{Z}\langle[\pi_\alpha]\rangle,
+\]
+trong đó $\{\pi_\alpha\}$ là tập các thành phần liên thông của $X$.
+
+Nói riêng
+\[
+X \text{ liên thông } \;\;\Longrightarrow\;\; H_0(X)\cong \mathbb{Z}.
+\]
+
+\[
+X \text{ có $k$ thành phần liên thông } \;\;\Longrightarrow\;\; H_0(X)\cong \mathbb{Z}^k.
+\]
+\end{proof}
+\begin{definition}[4.3]
+Cho không gian tôpô $X$ và $P$ là không gian chỉ gồm 1 điểm. Xét ánh xạ hằng
+\[
+  \gamma : X \longrightarrow P
+\]
+cảm sinh một đồng cấu
+\[
+  \gamma_* = \gamma_*^X : H_*(X) \longrightarrow H_*(P),
+\]
+gọi là \emph{phép tăng cường} (augmentation).
+
+Nếu $f : X \to Y$ là một ánh xạ thì ta có tính tự nhiên
+\[
+  \gamma_*^Y \circ f_* = \gamma_*^X.
+\]
+% Đặc biệt, $f_*$ mang $\ker(\gamma_*^X)$ vào $\ker(\gamma_*^Y)$.
+\end{definition}
+
+\emph{Đồng điều rút gọn} của $X$ được định nghĩa bởi
+\[
+  \widetilde{H}_q(X) := \ker(\gamma_* : H_q(X) \to H_q(P)).
+\]
+
+\begin{proposition}
+Với $q \neq 0$, ta có
+\[
+  \widetilde{H}_q(X) = H_q(X).
+\]
+\end{proposition}
+
+\begin{proof}
+    Với $P$ là không gian một điểm và $q\neq 0$ thì $H_qP=0$ (theo Mệnh đề 2.1). 
+
+    Khi đó ánh xạ hằng $\gamma: X\to P$ cảm sinh ánh xạ tăng cường
+    \[\gamma_*^X:H_qX\to H_qP=0.\]
+    Do đó
+    \[\widetilde{H}_q(X)=\ker(\gamma_*^X)=H_qX.\]
+\end{proof}
+
+\begin{lemma}
+    Cho các đồng cấu $f:X\to Y$ và $g:Y\to Z$ mà $gf$ là một đẳng cấu. Khi đó ta có 
+    \[Y=\im(f)\oplus \ker(g).\]
+\end{lemma}
+% \begin{remark}
+%     Cho trước hai module $X,Z$ và ta đặt câu hỏi liệu tồn tại một đẳng cấu giữa chúng. Việc xây dựng trực tiếp đẳng câú giữa chúng là khó, vậy nên ta cần qua một đối tượng trung gian (nếu có) là $Y$, qua các đồng cấu $X\xrightarrow{f}Y\xrightarrow{g}Z$. Ta cần $g\circ f$ là một đẳng cấu giữa $X$ và $Z$. Nếu $gf$ là một đẳng cấu thì điều mối liên hệ giữa $f$ và $g$ là như nào.
+
+%     Bây giờ, giả sử ta có $gf:X\xrightarrow{f}Y\xrightarrow{g}Z$ là một đẳng cấu, thế thì 
+%     \begin{itemize}
+%         \item $gf$ bảo toàn thông tin hoàn toàn, không mất dữ liệu từ $X$ đến $Z$.
+
+%         \item Dẫn đến $f$ không được làm mất gì cả, tức $f$ phải là đơn ánh.
+
+%         \item $g$ phải xử lý tốt ảnh của $f$, tức là trên $\im(f)$ thì $g$ phải là một đẳng cấu vì $\im(f)\subset Y$ chứa tất cả các thông tin của $X$ được mã hoá bởi $f$.
+
+%         \item Do đó phần còn lại trong $Y\setminus{\im(f)}$ bị triệt tiêu khi qua $g$, tức $\ker(g)$, không ảnh hưởng gì đến $f$ vì $f$ không đi vào đó. Ngụ ý rằng $\ker(f)$ chính là phần "thừa" trong $Y$, từ đó ta nghĩ đến việc tách $Y=\im(f)\oplus \ker(g)$.
+%     \end{itemize}
+% \end{remark}
+\begin{proof}
+    Với mọi $y\in Y$ ta có phân tích 
+    \[y = f[(gf)^{-1}g(y)] + (y-f[(gf)^{-1}g(y)]) \in \im(f)+\ker(g)\]
+    Dẫn đến $Y=\im(f)+ \ker(g)$.
+
+    Giả sử $y\in \im(f)\cap \ker(g)$, khi đó $g(y)=0$ và $y=f(x)$ với $x \in X$ nào đó. Dẫn đến $0=(g\circ f)(x)$, tức là $x=0$, do $g\circ f$ song ánh. Do đó $y=f(x)=f(0)=0$. Vậy $\im(f)\cap \ker(g)=\{0\}$.
+
+    Kết hợp ta được $Y=\im(f)\oplus \ker(g)$.
+    \begin{figure}[htp!]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 16.png}
+    \end{figure}
+    
+\end{proof}
+\begin{proposition}
+Nếu $X \neq \varnothing$ thì tồn tại ánh xạ $i: P \to X$ sao cho
+$\gamma \circ i = \id$. Khi đó
+\[
+  H_0(X) \;\cong\; \im(i_*) \;\oplus\; \ker(\gamma_*) 
+  \;\cong\; \mathbb{Z} \oplus \widetilde{H}_0(X).
+\]
+\end{proposition}
+\begin{proof}
+Vì $\gamma\circ i=\id_P$, cảm sinh trên đồng điều cho ta
+\[\gamma_*\circ i_*=(\id_P)_*=\id_{H_0(P)},\] 
+% suy ra $i_*$ là đơn ánh và $\gamma_*$ là toàn ánh.
+% Do đó ta có dãy khớp ngắn
+% \[
+% 0\longrightarrow \ker(\gamma_*) \xrightarrow{i*} H_0(X)\xrightarrow{\ \gamma_*\ } H_0(P)\longrightarrow 0,
+% \]
+% và dãy này \emph{tách} vì có một phải trái $i_*$ của $\gamma_*$.
+
+% Xét hai đồng cấu
+% \[
+% \Phi:\ker(\gamma_*)\oplus H_0(P)\longrightarrow H_0(X),\qquad
+% \Phi(a,b)=a+i_*(b),
+% \]
+% \[
+% \Psi:H_0(X)\longrightarrow \ker(\gamma_*)\oplus H_0(P),\qquad
+% \Psi(h)=\big(h-i_*\gamma_*(h),\ \gamma_*(h)\big).
+% \]
+% Ta có $\gamma_*(h-i_*\gamma_*(h))=\gamma_*(h)-(\gamma_*\circ i_*)\gamma_*(h)=0$, nên
+% $h-i_*\gamma_*(h)\in\ker(\gamma_*)$, vì thế $\Psi$ là xác định tốt.
+
+% Tính trực tiếp cho thấy
+% \[
+% \Phi\circ\Psi(h)
+% = \big(h-i_*\gamma_*(h)\big)+i_*\gamma_*(h)=h,\qquad
+% \Psi\circ\Phi(a,b)=\big(a,\ b\big).
+% \]
+% Vậy $\Phi$ là đẳng cấu và
+Từ đó áp dụng \textbf{Bổ đề 2.5} với $i_*:H_0P\to H_0X$ và $\gamma_*:H_0X\to H_0P$ ta được
+\[
+H_0(X)\cong \im(i_*)\oplus \ker(\gamma_*).
+\]
+
+Cuối cùng, $\im(i_*)\cong H_0(P)\cong\mathbb{Z}$, và $\widetilde H_0(X)=\ker(\gamma_*)$. 
+Suy ra
+\[
+H_0(X)\cong \mathbb{Z}\oplus \widetilde H_0(X).
+\]
+\end{proof}
+
+\begin{corollary}
+Từ dãy khớp
+\[
+  0\to H_0(P) \xrightarrow{i_*} H_0(X) \xrightarrow{\kappa_*} H_0(X,P) \to 0,
+\]
+của cặp $(X,P)$ ta có đẳng cấu
+\[
+  \kappa_* : \widetilde{H}_0(X) \;\cong\; H_0(X,P).
+\]
+\end{corollary}
+
+\begin{corollary}
+Nếu $(X,A)$ là một cặp không gian với $A \neq \varnothing$ thì ánh xạ 
+\[
+  \gamma\circ i = \id_{(P,P)}:(X,A) \xrightarrow{\gamma} (P,P) \xrightarrow{i} (X,A),
+\]
+cảm sinh lên đồng điều
+\[
+  \gamma_*\circ i_* = (\id_{(P,P)})_*=\id_{H_*(P,P)}:(X,A) \xrightarrow{\gamma_*} (P,P) \xrightarrow{i_*} (X,A),
+\]
+Do đó 
+\[H_*(X,A)\cong \im(i_*)\oplus \ker(\gamma_*).\]
+Mà $H_*(P,P)=0$ nên $\im(i_*)=0$. Kết hợp với $\ker(\gamma_*)=\widetilde{H_*}(X)$ ta được $H_*(X,A)\cong \widetilde{H_*}(X)$.
+\end{corollary}
+
+\begin{proposition}[4.4]
+    Cho cặp không gian $(X,A)$ với $A\neq \emptyset$. Khi đó ta có dãy khớp 
+    \[\cdots \xrightarrow{\partial_*}\tilde{H}_{q+1}A\xrightarrow{i_*}\widetilde{H}_{q+1}X\xrightarrow{j_*}H_{q+1}(X,A)\xrightarrow{\partial_*}\widetilde{H}_qA\xrightarrow{i_*}\widetilde{H}_qX\xrightarrow{j_*}\cdots\]
+    được gọi là dãy đồng điều rút gọn của $(X,A)$.
+\end{proposition}
+\begin{proof}
+    Lấy $P\in A\neq \emptyset$ và xét bộ không gian $(X,A,P)$. Khi đó ta có dãy khớp
+    \[\cdots \;\longrightarrow\; H_{q+1}(A,P) 
+\xrightarrow{i_*}\; H_{q+1}(X,P)
+\xrightarrow{j_*}\; H_{q+1}(X,A)
+\xrightarrow{\partial_*}\; H_q(A,P)
+\xrightarrow{i_*}\; H_q(X,P)
+\xrightarrow{j_*}\; \cdots\]
+    Mặt khác, theo \textbf{Hệ quả 2.8} ta có
+    \[H_*(A,P)\cong \widetilde{H}_*(A),\quad H_*(X,P)\cong \widetilde{H}_*(X)\]
+    nên ta thu được dãy khớp trong mệnh đề.
+\end{proof}
+
+\begin{proposition}
+Cho không gian $X$ và $P$ là không gian con 1 điểm. 
+Gọi
+\[
+\eta^X:SX\to(\mathbb Z,0),\qquad 
+\gamma^X:SX\to SP,\qquad 
+\eta^P:SP\to(\mathbb Z,0)
+\]
+Khi đó
+\begin{enumerate}
+  \item $\eta^X=\eta^P\circ\gamma^X$.
+  
+  \item $\eta^P$ là tương đương đồng luân.
+  
+  \item $\ker(\eta^X_*)=\ker(\gamma^X_*)=\widetilde H_*(X)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+    \item Với mọi $\sigma_q \in S_qX$ ta có
+    \[\eta^X(\sigma_q)=
+\begin{cases}
+1\in\mathbb Z & \text{ nếu } q=0\\
+0 & \text{ nếu } q>0.
+\end{cases}
+\]
+và
+\[
+   (\eta^P\circ\gamma^X)(\sigma_q)
+   = \eta^P\big(\underbrace{\gamma^X(\sigma_q)}_{\in S_qP}\big)
+   = \begin{cases}
+        1 \in \Z, & q=0\\
+        0, & q>0
+     \end{cases}.
+\]
+Do đó $\eta^X = \eta^P \circ \gamma^X$. 
+
+\item Với mọi $e_q\in S_qP$ ta có $S_qP=\Z e_q \cong \Z$ và $\partial_q(e_q)=\begin{cases}
+        e_{q-1} \in \Z, & 2\mid q\\
+        0, & 2\nmid q.
+     \end{cases}$
+
+Xét ánh xạ \[i:(\mathbb Z,0)\to SP \text{ cho bởi }i(1)=e_0.\] 
+Khi đó \(\eta^P\circ i=\id_{(\mathbb Z,0)}\) (vì \(\eta^P(e_0)=1\) và \(\eta^P(e_q)=0\) cho \(q>0\)). 
+
+Xét ánh xạ
+\[
+s:S_qP=\Z e_q\to S_{q+1}P=\Z e_{q+1},~e_q\mapsto e_{q+1}~\forall q\geq 0.
+\]
+Ta cần chỉ ra
+\[
+(\partial s + s\partial)(e_q) = (\id_{SP} - i\circ\eta^P)(e_q)~\forall e_q\in S_qP, \forall q\geq 0.
+\]
+
+
+\begin{itemize}
+  \item Với \(q=0\):
+  \[
+    (\partial s + s\partial)(e_0)=\partial(e_1)+s(\partial e_0)=\partial e_1 + s(0)=0,
+  \]
+  và
+  \[
+    (\id_{SP}-i\eta^P)(e_0)=e_0-i(\eta^P(e_0))=e_0-i(1)=0.
+  \]
+  
+  \item Với \(q\ge1\):
+  \[
+    (\partial s + s\partial)(e_q)=\partial e_{q+1} + s(\partial e_q)=\begin{cases}
+        0+s(e_{q-1})=e_q &\text{ nếu } 2\mid q\\
+        e_q + s(0) = e_q &\text{ nếu } 2\nmid q
+    \end{cases} = e_q
+  \]
+  Vì \(\eta^P(e_q)=0\) cho \(q\ge1\), nên $(\id_{SP}-i\eta^P)(e_q)=e_q$.
+\end{itemize}
+
+\item Do $\eta^X=\eta^P\circ\gamma^X$ 
+nên $\eta^X_*=\eta^P_*\circ\gamma^X_*$. 
+Mà $\eta^P_*\circ i_*=(\eta^P\circ i)_*=(\id_{(\Z,0)})_*=\id_{H_*(\Z,0)}$ nên $\eta^P_*$ là đẳng cấu trên đồng điều. Do đó
+\[
+\ker(\eta^X_*)=\ker(\gamma^X_*).
+\]
+Mặt khác, theo \textbf{Mệnh đề 2.4} thì 
+\[\widetilde{H}_*(X)=\ker(\gamma_*^X)=H_*X.\]
+Do đó ta có điều phải chứng minh.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[4.6]\cite{Dold}
+    Nếu $X$ là một tập con lồi khác rỗng của không gian Euclid $\R^n$ thì ánh xạ tăng cường $\eta:SX\to (\Z,0)$ là tương đương đồng luân và $\widetilde{H}X=0$.
+\end{proposition}
+
+\begin{corollary}
+    Nếu $Y$ là một không gian con khác rỗng của $\R^n$ thì 
+    \[\partial_*: H_q(\R^n,Y)\cong \widetilde{H}_{q-1}Y.\]
+\end{corollary}
+\begin{proof}
+    Do $\R^n$ là lồi nên theo \textbf{Mệnh đề 2.11} thì $\widetilde{H}\R^n=0$.
+
+    Mặt khác, theo \textbf{Mệnh đề 2.9} ta có dãy khớp rút gọn cảm sinh từ cặp không gian $(\R^n,Y)$ là
+    \[\cdots \xrightarrow{\partial_*}\tilde{H}_{q+1}Y\xrightarrow{i_*}\widetilde{H}_{q+1}\R^n\xrightarrow{j_*}H_{q+1}(\R^n,Y)\xrightarrow{\partial_*}\widetilde{H}_qY\xrightarrow{i_*}\widetilde{H}_q\R^n\xrightarrow{j_*}\cdots\]
+    Suy ra 
+    \[\cdots \xrightarrow{\partial_*}\tilde{H}_{q+1}Y\xrightarrow{i_*}0\xrightarrow{j_*}H_{q+1}(\R^n,Y)\xrightarrow{\partial_*}\widetilde{H}_qY\xrightarrow{i_*}0\xrightarrow{j_*}\cdots\]
+    Từ đó ta được \[\partial_*: H_q(\R^n,Y)\cong \widetilde{H}_{q-1}Y.\]
+\end{proof}
+
+\begin{proposition}\cite{Dold}
+    Nếu $X$ là một không gian liên thông đường khác rỗng thì ánh xạ tăng cường $\eta:SX\to (\Z,0)$ cảm sinh đẳng cấu $\eta_*:H_0X=H_0(\Z,0)=\Z$.
+\end{proposition}
+
+\begin{proposition}\cite{Dold}
+    Cho $X$ là một không gian bất kỳ với các thành phần liên thông $X_{\lambda},\lambda\in \Lambda$. Cho $A\subset X$ là một không gian con và $A_{\lambda}=A\cap X_{\lambda}$. Khi đó ánh xạ nhúng $i_{\lambda}:(X_{\lambda},A_{\lambda})\to (X,A)$ cảm sinh một biểu diễn tổng trực tiếp 
+    \[\{i_{\lambda}\}: \bigoplus_{\lambda \in \Lambda}S(X_{\lambda},A_{\lambda})\cong S(X,A)\]
+    và vì vậy
+    \[\{Hi_{\lambda}\}: \bigoplus_{\lambda \in \Lambda}H(X_{\lambda},A_{\lambda})\cong H(X,A).\]
+    Đặc biệt, $H_0X$ là nhóm abel tự do có hạng bằng số thành phần liên thông đường của $X$.
+\end{proposition}
+
+\begin{corollary}
+    Nếu $X$ là không gian rời rạc thì $H_iX=0$ với mọi $i\neq 0$ và $H_0X=\bigoplus_{x\in X}\Z$.
+\end{corollary}
+
+\begin{definition}
+    Cho $A\subset X$ và $i:A\hookrightarrow X$. Khi đó $A$ được gọi là một \textit{co rút} của $X$ nếu tồn tại ánh xạ $r:X\to A$ sao cho $r\circ i=\id_A$. Ánh xạ $r$ được gọi là một \textit{phép co rút}.
+\end{definition}
+
+\begin{proposition}
+    Nếu $A$ là một co rút của $X$ thì dãy đồng điều của $(X,A)$ phân rã thành các dãy khớp ngắn
+    \[0\xrightarrow{\partial_*=0}H_qA\xrightarrow{i_*}H_qX\xrightarrow{j_*}H_q(X,A)\to 0\]
+    chẻ ra bởi $r_*$.
+\end{proposition}
+\begin{proof}
+Vì \(A\) là một co rút của \(X\) nên tồn tại \(i: A \to X\) và \(r: X \to A\) sao cho \(r \circ i = \text{id}_A\). 
+
+Dãy đồng điều của \((X, A)\) là:
+\[
+\cdots \to H_{q+1}(X, A) \xrightarrow{\partial_*} H_q A \xrightarrow{i_*} H_q X \xrightarrow{j_*} H_q(X, A) \to \cdots
+\]
+
+Vì \(r_* \circ i_* = \text{id}_{H_q A}\) nên \(i_*\) là đơn cấu vì nếu $[a]\in \ker(i_*)$ thì 
+\[[0]=r_*[0]=r_*(i_*[a])=\id_{H_*A}[a]=[a].\]
+
+Dẫn đến \(\im(\partial_*) = \ker(i_*) = 0\), tức là \(\partial_* = 0\).
+
+Từ đó tại mỗi $q$ ta thu được dãy khớp 
+\[0 \to H_q A \xrightarrow{i_*} H_q X \xrightarrow{j_*} H_q(X, A) \to 0.\] 
+Mặt khác \(r_* \circ i_* = \text{id}_{H_q A}\) nên $i_*$ có nghịch đảo trái, thế nên dãy khớp ngắn trên là chẻ ra. 
+\end{proof}
+\begin{exercise}[4.17.1]
+    Dãy đồng điều của bộ không gian $P \in A \subset X$ đẳng cấu với dãy đồng điều rút gọn của bộ $(X,A)$.
+\end{exercise}
+\begin{proof}
+    Ta đã chứng minh ở \textbf{Mệnh đề 2.9}.
+\end{proof}
+
+\begin{exercise}[4.17.3]
+    Xác định $H(\R,\Q)$.
+\end{exercise}
+\begin{proof}
+    Vì $\R$ là lồi và co rút được nên 
+    \[H_q(\R)\cong\begin{cases}
+        \Z &\text{ nếu } n=0\\
+        0 &\text{ nếu } n\geq 1
+    \end{cases}\]
+    Còn $\Q$ là một không gian con rời rạc, với mỗi điểm là một thành phần liên thông nên theo \textbf{Hệ quả 2.15} thì
+    \[H_q(\Q)\cong\begin{cases}
+        \bigoplus_{q\in \Q}\Z[q]&\text{ nếu } n=0\\
+        0 &\text{ nếu } n\geq 1
+    \end{cases}\]
+    Với $n\geq 2$ thì 
+    \[H_n(\R,\Q)=H_n(\R)/H_n(\Q)\cong 0.\]
+    Do đó dãy khớp dài của cặp $(\R,\Q)$
+    \[
+\cdots \xrightarrow{i_*}  H_{n+1}\R\xrightarrow{j_*} H_{n+1}(\R, \Q) \xrightarrow{\partial_*} H_n \Q \xrightarrow{i_*} H_n \R \xrightarrow{j_*} H_n(\R, \Q) \xrightarrow{\partial_*} H_{n-1}\Q\to \cdots
+\]
+tại $n=1$ trở thành
+\[0\xrightarrow{j_*}H_1(\R,\Q) \xrightarrow{\partial_*}H_0\Q\xrightarrow{i_*}H_0\R\xrightarrow{j_*}H_0(\R,\Q)\to 0\]
+
+Cố định $p \in \R$ thì $\R$ co rút về $p$ nên ta có
+\[i_*:H_0\Q\cong \bigoplus_{q\in \Q}\Z[q] \to H_0(\R)\cong \Z,~\sum n_q[q]\mapsto \left(\sum n_q\right)[p].\]
+Suy ra $i_*$ toàn ánh và do đó
+\[\im(i_*)=\Z \text { và }\ker(i_*)=\left\{\sum n_q[q]~|~\text{ chỉ hữu hạn các }n_q\neq 0, \sum n_q=0\right\}\]
+
+Vì vậy $H_1(\R,\Q) \cong \ker(i_*)$ và $H_0(\R,\Q)\cong \Z/\Z =0$.
+\end{proof}
+
+\begin{exercise}[4.17.4]
+    Nếu $B\subset A \subset X$ mà $A$ là một co rút của $X$ thì $H(X,B)\cong H(X,A)\oplus H(A,B)$.
+
+\end{exercise}
+\begin{proof}
+Vì $A$ là một \textit{co-rút} của $X$, tồn tại một phép co rút $r:X\to A$ sao cho $r\circ i=\id_A$ với $i:A\hookrightarrow X$.  
+
+Ta có $S_*(A)\subset S_*(X)$.  
+Vì $r\circ i=\id_A$, nên ta có
+\[
+r_* \circ i_* = \id_{S_*(A)}.
+\]
+% Suy ra $i_*:S_*(A)\to S_*(X)$ có nghịch đảo bên trái $r_*$, tức $S_*(A)$ là một \emph{hạng tử trực tiếp} của $S_*(X)$. Do đó tồn tại một phức con $C_*$ sao cho
+Suy ra
+\[
+S_*(X) = \im(i_*) \oplus \ker(r_*) =  S_*(A)\oplus C_*.
+\]
+
+Xét thương theo $S_*(B)$ (với $S_*(B)\subset S_*(A)\subset S_*(X)$), ta được
+\[
+S_*(X)/S_*(B) \;\cong\; (S_*(A)\oplus C_*)/S_*(B)
+\;\cong\; (S_*(A)/S_*(B)) \oplus C_*.
+\]
+Nhận xét rằng
+\[
+S_*(X)/S_*(B) = S_*(X,B), \qquad 
+S_*(A)/S_*(B) = S_*(A,B), \qquad
+C_* \cong S_*(X)/S_*(A) = S_*(X,A).
+\]
+Do đó ta có
+\[
+S_*(X,B) \;\cong\; S_*(X,A) \oplus S_*(A,B).
+\]
+
+Lấy đồng điều của cả hai vế, vì đồng điều của tổng trực tiếp là tổng trực tiếp đồng điều, ta suy ra
+\[
+H_*(X,B) \;\cong\; H_*(X,A) \oplus H_*(A,B).
+\]
+\end{proof}

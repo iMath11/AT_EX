@@ -1,0 +1,484 @@
+\section{Bài tập về phức dây chuyền}
+\begin{exercise}
+    Cho $\{K^{\lambda}\}_{\lambda\in \Lambda}$ là họ các phức dây chuyền. Chứng minh rằng tổng trực tiếp $\bigoplus_{\lambda}K^{\lambda}$
+    \[[\bigoplus_{\lambda}K^{\lambda}]_n:=\bigoplus_{\lambda}K_n^{\lambda},\quad \partial\{e^{\lambda}\}:=\{\partial e^{\lambda}\}\]
+    cũng là một phức dây chuyền. Hơn nữa
+    \[Z(\oplus_{\lambda}K^{\lambda})=\oplus_{\lambda}Z(K^{\lambda}),\quad B(\oplus_{\lambda}K^{\lambda})=\oplus_{\lambda}B(K^{\lambda}), \quad H(\oplus_{\lambda}K^{\lambda})=\oplus_{\lambda}H(K^{\lambda}) \]
+    Thực hiện tương tự cho tích trực tiếp.
+\end{exercise}
+\begin{proof}
+    \begin{enumerate}
+        \item Chứng minh $\bigoplus_{\lambda}K^{\lambda}$ là một phức dây chuyền.
+
+        Với mỗi $\lambda \in \Lambda$ ta có phức dây chuyền
+        \[K^{\lambda}: \cdots \to K^{\lambda}_{n+1}\xrightarrow{\partial^{\lambda}_{n+1}}K^{\lambda}_{n}\xrightarrow{\partial^{\lambda}_{n}}K_{n-1}^{\lambda}\to \cdots\]
+        mà $B_n(K^{\lambda})=\im(\partial_{n+1}^{\lambda})\subset \ker(\partial_n^{\lambda})=Z_n(K^{\lambda})$.
+
+        Ta định nghĩa tổng trực tiếp của các phức dây chuyền
+        \[K:=\bigoplus_{\lambda\in \Lambda}K^{\lambda}\]
+        bởi 
+        \begin{itemize}
+            \item Các nhóm abel $K_n:=\bigoplus_{\lambda \in \Lambda}K_n^{\lambda},$
+        tức là các phần tử của $K_n$ là các họ $(c^{\lambda})_{\lambda}$ với $c^{\lambda}\in K_n^{\lambda}$, chỉ hữu hạn các thành phần khác $0$.
+            
+            \item Toán tử biên $\partial_n: K_n\to K_{n-1}$ định nghĩa bởi  $\partial_n\left((c^{\lambda})_{\lambda})\right) = \left(\partial_n^{\lambda}(c^{\lambda})\right)_{\lambda}$. 
+            
+            Với mỗi $x=(c^{\lambda})_{\lambda}\in K_n$ thì
+        \[\partial_{n-1}(\partial_n(x))=\partial_{n-1}(\partial_n^{\lambda}(c^{\lambda}))_{\lambda}=(\partial_{n-1}^{\lambda}(\partial_n^{\lambda}(c^{\lambda})))_{\lambda}=(\underbrace{\partial_{n-1}^{\lambda}\partial_n^{\lambda}}_{=0}(c^{\lambda}))_{\lambda}=(0)_{\lambda}=0,\]
+        Tức là $\partial_{n-1}\circ \partial_n=0$.
+        \end{itemize}
+
+    \item Chứng minh $Z_n\left(\bigoplus_{\lambda}K^{\lambda}\right)=\bigoplus_{\lambda}Z_n(K^{\lambda})$.
+    \begin{itemize}
+        \item Với mỗi $z=(z^{\lambda})_{\lambda} \in Z_n\left(\bigoplus_{\lambda}K^{\lambda}\right)=\ker(\partial_n)$ thì $0=\partial_n(z)=(\partial_n^{\lambda}(z^{\lambda}))_{\lambda}$. Do đó $\partial_n^{\lambda}(z^{\lambda})=0$ với mọi $\lambda \in \Lambda$, nghĩa là $z^{\lambda}\in Z_n(K^{\lambda})$. Vì $z$ chỉ có hữu hạn các thành phần khác $0$ nên $z\in \bigoplus_{\lambda}Z_n(K^{\lambda})$.
+
+        \item Ngược lại, với mỗi $(z^{\lambda})_{\lambda} \in \bigoplus_{\lambda}Z_n(K^{\lambda})$ thì $z^{\lambda}\in Z_n(K^{\lambda})$ và chỉ hữu hạn các $z^{\lambda}$ khác $0$. Khi đó $\partial_n((z^{\lambda})_{\lambda})=(\partial^{\lambda}_n(z^{\lambda}))_{\lambda}=(0)_{\lambda}$. Tức là $(z^{\lambda})_{\lambda} \in Z_n\left(\bigoplus_{\lambda}K^{\lambda}\right)$.
+    \end{itemize}
+    \item Chứng minh $B_n(\oplus_{\lambda}K^{\lambda})=\oplus_{\lambda}B_n(K^{\lambda})$.
+    \begin{itemize}
+        \item Nếu $y=\partial_{n+1}(x)\in B_n(K)$ với $x=(x^{\lambda})_{\lambda} \in \bigoplus_{\lambda}K_{n+1}^{\lambda}$ thì $y=\left(\partial_{n+1}^{\lambda}(x^{\lambda})\right)_{\lambda}$. Nên mỗi thành phần của $y$ thuộc $B_n(K^{\lambda})$. Vì $x$ có giá hữu hạn nên $y$ cũng có giá hữu hạn. Do đó $y\in \oplus_{\lambda}B_n(K^{\lambda})$.
+
+        \item Ngược lại, với $y=(y^{\lambda})_{\lambda} \in \oplus_{\lambda}B_n(K^{\lambda})$ chỉ có hữu hạn các $y^{\lambda}\neq 0$ nên chỉ  tồn tại $x^{\lambda}\neq 0$ sao cho $0\neq y^{\lambda}=\partial_{n+1}(x^{\lambda})$. Đặt $x=(x^{\lambda})_{\lambda}$ (các thành phần còn lại cho bằng $0$), vì chỉ có hữu hạn các $x^{\lambda}\neq 0$ nên $x\in \bigoplus_{\lambda}K^{\lambda}_{n+1}$ và $y=\partial_{n+1}(x)$. Do đó $y\in B_n(\oplus_{\lambda}K^{\lambda})$.
+    \end{itemize}
+    \item Chứng minh $H_n(\oplus_{\lambda}K^{\lambda})=\oplus_{\lambda}H_n(K^{\lambda})$.
+
+    Từ hai kết quả trên ta thu được
+    \[H_n(K)=\dfrac{Z_n(K)}{B_n(K)}=\dfrac{\bigoplus_{\lambda}Z_n(K^{\lambda})}{\bigoplus_{\lambda}B_n(K^{\lambda})}.\]
+%     Xét tương ứng 
+%     \[\Phi: \bigoplus_{\lambda}H_n(K^{\lambda})\to H_n\Big(\bigoplus_\lambda K^\lambda\Big),~\left([c^{\lambda}]\right)_{\lambda}\mapsto [(c^{\lambda})_{\lambda}].\]
+%     \begin{itemize}
+%         \item $\Phi$ được định nghĩa tốt.
+
+%         Nếu thay $c^\lambda$ bởi $c^\lambda+\partial^\lambda(x^\lambda)$ (một đại diện khác tương đương trong $H_n(K^\lambda)$), thì tổng $(c^\lambda+\partial^\lambda(x^\lambda))_\lambda$ khác $(c^\lambda)_\lambda$ bởi $(\partial^\lambda(x^\lambda))_\lambda=\partial((x^\lambda)_\lambda)$, tức khác nhau bởi một biên trong $\bigoplus_\lambda K^\lambda$. Vậy hai đại diện cho cùng một lớp trong $H_n(\bigoplus K^\lambda)$. 
+        
+
+%         \item $\Phi$ là một đồng cấu nhóm là rõ ràng do ta định nghĩa theo toạ độ.
+
+%         \item $\Phi$ đơn cấu. 
+        
+%         Nếu $\Phi\big( ([c^\lambda])_\lambda\big)=0$ thì $(c^\lambda)_\lambda\in B_n(\bigoplus K^\lambda)=\bigoplus B_n(K^\lambda)$. Do đó với mọi $\lambda$, $c^\lambda\in B_n(K^\lambda)$, nên mọi lớp $[c^\lambda]$ đều bằng $0$ trong $H_n(K^\lambda)$. Vậy $\ker\Phi=0$.
+
+%         \item $\Phi$ toàn cấu. 
+        
+%         Bất kỳ lớp $[ (z^\lambda)_\lambda ]\in H_n(\bigoplus K^\lambda)$ ta có $(z^\lambda)_\lambda\in Z_n(\bigoplus K^\lambda)$, tức là mọi $z^\lambda\in Z_n(K^\lambda)$ và chỉ hữu hạn khác $0$. Khi đó $[ (z^\lambda)_\lambda ]=\Phi\big( ([z^\lambda])_\lambda\big)$. Do đó mọi lớp trong $H_n(\bigoplus K^\lambda)$ nằm trong ảnh của $\Phi$.
+% \end{itemize}
+% Vậy $\Phi$ là đẳng cấu nhóm:
+
+% $$
+% H_n\Big(\bigoplus_\lambda K^\lambda\Big)\cong\bigoplus_\lambda H_n(K^\lambda).
+% $$
+
+\end{enumerate}
+\end{proof}
+\begin{lemma}
+Cho một họ $R$-module $\{A_\lambda\}_{\lambda\in\Lambda}$ và các $R$-submodule $B_\lambda \subseteq A_\lambda$. Khi đó tồn tại một đẳng cấu tự nhiên
+\[
+\dfrac{\bigoplus_{\lambda\in\Lambda} A_\lambda}{\bigoplus_{\lambda\in\Lambda} B_\lambda}
+\;\cong\;
+\bigoplus_{\lambda\in\Lambda} \dfrac{A_\lambda}{B_\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+Xét đồng cấu
+\[
+\Phi : \bigoplus_{\lambda} A_\lambda \longrightarrow \bigoplus_{\lambda} (A_\lambda/B_\lambda),
+\quad
+\Phi\big( (a^\lambda)_\lambda \big) := \big( a^\lambda + B_\lambda \big)_\lambda.
+\]
+Vì $(a^\lambda)_\lambda$ có giá hữu hạn, nên ảnh cũng có giá hữu hạn, do đó $\Phi$ định nghĩa tốt. Rõ ràng $\Phi$ là đồng cấu $R$-module.
+
+Hơn nữa,
+\[
+\ker\Phi
+= \left\{ (a^\lambda)_\lambda \ \middle|\ a^\lambda \in B_\lambda \ \forall \lambda \right\}
+= \bigoplus_{\lambda} B_\lambda.
+\]
+Do đó $\Phi$ cảm sinh một đơn ánh
+\[
+\overline{\Phi} : 
+\dfrac{\bigoplus_{\lambda} A_\lambda}{\bigoplus_{\lambda} B_\lambda}
+\longrightarrow
+\bigoplus_{\lambda} (A_\lambda/B_\lambda),
+\quad
+\overline{\Phi}\big( [(a^\lambda)_\lambda] \big) = (a^\lambda + B_\lambda)_\lambda.
+\]
+
+Ta chứng minh $\overline{\Phi}$ là toàn ánh:  
+Cho $(\overline{a^\lambda})_\lambda \in \bigoplus_{\lambda} (A_\lambda/B_\lambda)$, chỉ hữu hạn $\overline{a^\lambda} \neq 0$. Chọn đại diện $a^\lambda \in A_\lambda$ cho từng $\overline{a^\lambda}$ và đặt $a=(a^\lambda)_\lambda\in\bigoplus_\lambda A_\lambda$. Khi đó
+\[
+\overline{\Phi}([a]) = (a^\lambda + B_\lambda)_\lambda = (\overline{a^\lambda})_\lambda.
+\]
+Suy ra $\overline{\Phi}$ là toàn ánh.
+
+Vậy $\overline{\Phi}$ là đẳng cấu $R$-module.
+\end{proof}
+
+\begin{corollary}
+Với một họ các phức $K^\lambda$, ta có
+\[
+H_n\!\Big( \bigoplus_{\lambda} K^\lambda \Big) \;\cong\; \bigoplus_{\lambda} H_n(K^\lambda).
+\]
+\end{corollary}
+
+\begin{proof}
+Theo định nghĩa
+\[
+Z_n\Big( \bigoplus_{\lambda} K^\lambda \Big) = \bigoplus_{\lambda} Z_n(K^\lambda), \quad
+B_n\Big( \bigoplus_{\lambda} K^\lambda \Big) = \bigoplus_{\lambda} B_n(K^\lambda).
+\]
+Áp dụng bổ đề cho $A_\lambda = Z_n(K^\lambda)$ và $B_\lambda = B_n(K^\lambda)$, ta được
+\[
+\dfrac{ \bigoplus_{\lambda} Z_n(K^\lambda) }{ \bigoplus_{\lambda} B_n(K^\lambda) }
+\cong
+\bigoplus_{\lambda} \dfrac{ Z_n(K^\lambda) }{ B_n(K^\lambda) }
+= \bigoplus_{\lambda} H_n(K^\lambda).
+\]
+Điều này chính là
+\[
+H_n\!\Big( \bigoplus_{\lambda} K^\lambda \Big) \;\cong\; \bigoplus_{\lambda} H_n(K^\lambda).
+\]
+\end{proof}
+\begin{lemma}
+Cho một họ $R$-module $\{A_\lambda\}_{\lambda\in\Lambda}$ và các $R$-submodule $B_\lambda \subseteq A_\lambda$. Khi đó tồn tại một đẳng cấu tự nhiên
+\[
+\dfrac{\prod_{\lambda\in\Lambda} A_\lambda}{\prod_{\lambda\in\Lambda} B_\lambda}
+\;\cong\;
+\prod_{\lambda\in\Lambda} \dfrac{A_\lambda}{B_\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+Xét đồng cấu
+\[
+\Psi : \prod_{\lambda} A_\lambda \longrightarrow \prod_{\lambda} (A_\lambda/B_\lambda),
+\quad
+\Psi\big( (a^\lambda)_\lambda \big) := \big( a^\lambda + B_\lambda \big)_\lambda.
+\]
+Rõ ràng $\Psi$ là đồng cấu $R$-module, với
+\[
+\ker\Psi = \prod_{\lambda} B_\lambda.
+\]
+Do đó $\Psi$ cảm sinh một đơn ánh
+\[
+\overline{\Psi} : 
+\dfrac{\prod_{\lambda} A_\lambda}{\prod_{\lambda} B_\lambda}
+\longrightarrow
+\prod_{\lambda} (A_\lambda/B_\lambda).
+\]
+Tính toàn ánh của $\overline{\Psi}$ là hiển nhiên vì trong tích trực tiếp, mỗi toạ độ độc lập và không có ràng buộc hỗ trợ hữu hạn.  
+Vậy $\overline{\Psi}$ là đẳng cấu $R$-module.
+\end{proof}
+
+\begin{corollary}
+Với một họ các phức $K^\lambda$, ta có
+\[
+H_n\!\Big( \prod_{\lambda} K^\lambda \Big) \;\cong\; \prod_{\lambda} H_n(K^\lambda).
+\]
+\end{corollary}
+
+\begin{proof}
+Ta có
+\[
+Z_n\Big( \prod_{\lambda} K^\lambda \Big) = \prod_{\lambda} Z_n(K^\lambda), \quad
+B_n\Big( \prod_{\lambda} K^\lambda \Big) = \prod_{\lambda} B_n(K^\lambda).
+\]
+Áp dụng bổ đề cho $A_\lambda = Z_n(K^\lambda)$ và $B_\lambda = B_n(K^\lambda)$, ta được
+\[
+\dfrac{ \prod_{\lambda} Z_n(K^\lambda) }{ \prod_{\lambda} B_n(K^\lambda) }
+\cong
+\prod_{\lambda} \dfrac{ Z_n(K^\lambda) }{ B_n(K^\lambda) }
+= \prod_{\lambda} H_n(K^\lambda).
+\]
+Điều này chính là
+\[
+H_n\!\Big( \prod_{\lambda} K^\lambda \Big) \;\cong\; \prod_{\lambda} H_n(K^\lambda).
+\]
+\end{proof}
+
+\begin{exercise}
+    Cho $K,L$ là các phức dây chuyền. Định nghĩa $\hom(K,L)$ là nhóm các abel phân bậc với
+    \[\hom(K,L)]_n = \prod_{\nu\in \Z}\hom(K_{\nu},L_{n+\nu}).\]
+    tích trực tiếp các đồng cấu bậc $n$, tức là mỗi phẩn tử của $\hom(K,L)_n$ có dạng
+    \[f=\{f_{\nu}:K_{\nu}\to L_{n+\nu}\}_{\nu\in\Z}.\]
+    Định nghĩa đồng cấu vi phân $\partial: \hom(K,L)\to \hom(K,L)$ bởi
+    \[\partial(f)=\{\partial\circ f_{\nu}-(-1)^nf_{n-1}\partial\}_{\nu\in\Z}.\]
+    Chứng minh rằng $\hom(K,L)$ là một phức dây chuyền.
+    
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.35\linewidth]{figure 12.png}
+    \end{figure}
+\end{exercise}
+\begin{proof}
+Lấy \(f\in\hom(K,L)_n\). Ta cần tính thành phần ở chỉ số \(\nu\) của \(\partial(\partial f)\). Theo định nghĩa,
+\[
+\begin{aligned}
+(\partial(\partial f))_\nu
+&= \partial^L_{\,n+\nu-1}\circ (\partial f)_\nu
+   \;-\; (-1)^{\,n-1}\, (\partial f)_{\nu-1}\circ\partial^K_\nu.
+\end{aligned}
+\]
+Thay biểu thức của \((\partial f)_\nu\) và \((\partial f)_{\nu-1}\) vào:
+\[
+\begin{aligned}
+(\partial f)_\nu &= \partial^L_{\,n+\nu}\circ f_\nu - (-1)^n f_{\nu-1}\circ\partial^K_\nu,\\[4pt]
+(\partial f)_{\nu-1} &= \partial^L_{\,n+\nu-1}\circ f_{\nu-1} - (-1)^n f_{\nu-2}\circ\partial^K_{\nu-1}.
+\end{aligned}
+\]
+Do đó
+\[
+\begin{aligned}
+(\partial(\partial f))_\nu
+&= \partial^L_{\,n+\nu-1}\big(\partial^L_{\,n+\nu}\circ f_\nu - (-1)^n f_{\nu-1}\circ\partial^K_\nu\big) \\
+&\qquad - (-1)^{n-1}\big(\partial^L_{\,n+\nu-1}\circ f_{\nu-1} - (-1)^n f_{\nu-2}\circ\partial^K_{\nu-1}\big)\circ\partial^K_\nu\\[6pt]
+&= \underbrace{\partial^L_{\,n+\nu-1}\circ\partial^L_{\,n+\nu}}_{=0}\circ f_\nu
+   \;-\; (-1)^n\partial^L_{\,n+\nu-1}\circ f_{\nu-1}\circ\partial^K_\nu\\
+&\qquad - (-1)^{n-1}\partial^L_{\,n+\nu-1}\circ f_{\nu-1}\circ\partial^K_\nu
+  \;+\; (-1)^{n-1}(-1)^n\, f_{\nu-2}\circ\partial^K_{\nu-1}\circ\partial^K_\nu.
+\end{aligned}
+\]
+Hai hạng tử trung tâm cộng lại bằng
+\[
+-(-1)^n\partial^L_{\,n+\nu-1}\circ f_{\nu-1}\circ\partial^K_\nu
+\;-\;(-1)^{n-1}\partial^L_{\,n+\nu-1}\circ f_{\nu-1}\circ\partial^K_\nu
+=0,
+\]
+vì \( -(-1)^n - (-1)^{n-1}=0\). Còn hạng tử đầu là \(0\) vì \(\partial^L\circ\partial^L=0\), và hạng tử cuối chứa \(\partial^K_{\nu-1}\circ\partial^K_\nu=0\). Vậy
+\[
+(\partial(\partial f))_\nu = 0
+\quad\text{với mọi }\nu,
+\]
+tức \(\partial\circ\partial=0\). Do đó \(\hom(K,L)=(\hom(K,L)_n,\partial)\) là một phức dãy.
+
+% \paragraph{Nhận xét.} Công thức tổng quát ngắn gọn là
+% \[
+% d(f)=d_L\circ f - (-1)^{|f|} f\circ d_K,
+% \]
+% với \(|f|=n\) là bậc của \(f\). Đây là công thức chuẩn cho phức Hom trong lý thuyết các phức \(\mathrm{Ch}(R)\).
+
+\end{proof}
+
+\begin{exercise}
+Cho $f:K\to L$ là một ánh xạ dây chuyền giữa hai phức
+$K=(K_n,\partial^K_n)$ và $L=(L_n,\partial^L_n)$.  
+Định nghĩa một phức mới $Cf$ bởi
+\[
+(Cf)_n := L_n \oplus K_{n-1},
+\qquad
+\partial^{Cf}_n(y,x) := \big(\partial^L_n(y) + f_{n-1}(x),\; -\partial^K_{n-1}(x)\big),
+\]
+với $y\in L_n$, $x\in K_{n-1}$ (ở đây $f_{n-1}:K_{n-1}\to L_{n-1}$ là thành phần của $f$).
+
+Chứng minh rằng $Cf$ là một phức dãy, tức là $\partial^{Cf}_{n-1}\circ\partial^{Cf}_n=0$ cho mọi $n$.
+
+Nếu $L=0$ thì $f=0$ và $K^+:=Cf$ gọi là \emph{cái treo} của $K$. Chứng minh
+\[
+H_n(K^+)=H_{n-1}(K).
+\]
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.3\linewidth]{figure 13.png}
+\end{figure}
+\end{exercise}
+\begin{proof}
+
+Trước hết ta kiểm tra $\partial^{Cf}_{n-1}\circ\partial^{Cf}_n=0$.  
+
+Lấy $(y,x)\in (Cf)_n=L_n\oplus K_{n-1}$. Ta có
+\[
+\partial^{Cf}_n(y,x)
+= \big(\partial^L_n(y)+f_{n-1}(x),\; -\partial^K_{n-1}(x)\big)
+\in L_{n-1}\oplus K_{n-2}.
+\]
+Tác động $\partial^{Cf}_{n-1}$ ta được
+\[
+\begin{aligned}
+\partial^{Cf}_{n-1}\big(\partial^{Cf}_n(y,x)\big)
+&= \partial^{Cf}_{n-1}\big(\, \partial^L_n(y)+f_{n-1}(x),\; -\partial^K_{n-1}(x)\,\big)\\
+&= \Big(\,
+\partial^L_{n-1}\big(\partial^L_n(y)+f_{n-1}(x)\big)
++ f_{n-2}\big(-\partial^K_{n-1}(x)\big),\;
+-\partial^K_{n-2}\big(-\partial^K_{n-1}(x)\big)
+\,\Big).
+\end{aligned}
+\]
+Phân tích từng thành phần:
+\begin{itemize}
+ \item Vì $\partial^L\circ\partial^L=0$, ta có
+   $\partial^L_{n-1}(\partial^L_n(y))=0$.
+ \item Vì $f$ là ánh xạ dây chuyền nên $f_{n-1}\circ\partial^K_n = \partial^L_n\circ f_n$
+   (tương đương $\partial^L\circ f = f\circ\partial^K$), nên
+\[
+\partial^L_{n-1}\big(f_{n-1}(x)\big) + f_{n-2}\big(-\partial^K_{n-1}(x)\big)
+= \partial^L_{n-1}\big(f_{n-1}(x)\big) - f_{n-2}\big(\partial^K_{n-1}(x)\big) = 0,
+\]
+bởi vì $\partial^L_{n-1}\circ f_{n-1} = f_{n-2}\circ\partial^K_{n-1}$.
+ \item Cuối cùng, vì $\partial^K\circ\partial^K=0$, nên
+   $-\partial^K_{n-2}\big(-\partial^K_{n-1}(x)\big)=\partial^K_{n-2}\circ\partial^K_{n-1}(x)=0$.
+\end{itemize}
+Do đó cả hai thành phần của
+$\partial^{Cf}_{n-1}\big(\partial^{Cf}_n(y,x)\big)$ đều bằng $0$, suy ra
+$\partial^{Cf}_{n-1}\circ\partial^{Cf}_n=0$. 
+
+Vậy $Cf$ là một phức dây chuyền.
+
+% \paragraph{Trường hợp $L=0$.}
+Khi $L=0$ thì rõ ràng $f=0$ và
+\[
+(Cf)_n = 0 \oplus K_{n-1} \cong K_{n-1},
+\]
+với đạo hàm
+\[
+\partial^{Cf}_n(0,x) = (\,0 + 0,\; -\partial^K_{n-1}(x)\,) = (0,\; -\partial^K_{n-1}(x)).
+\]
+Bởi phép nhân vô hướng với $-1$ không thay đổi không gian nhân tử, ta có
+\[
+H_n(Cf) = \dfrac{\ker\big(\partial^{Cf}_n:K_{n-1}\to K_{n-2}\big)}
+{\im\big(\partial^{Cf}_{n+1}:K_n\to K_{n-1}\big)}
+=
+\dfrac{\ker(\,-\partial^K_{n-1}\,)}{\im(\,-\partial^K_n\,)}
+\cong
+\dfrac{\ker(\partial^K_{n-1})}{\im(\partial^K_n)}
+= H_{n-1}(K).
+\]
+Ở đây ta đã dùng $\ker(-\partial)=\ker(\partial)$ và $\im(-\partial)=\im(\partial)$.
+Vậy trong trường hợp $L=0$, gọi $K^+:=Cf$ là cái \emph{treo} của $K$, ta có
+\[
+H_n(K^+) \cong H_{n-1}(K).
+\]
+\end{proof}
+
+\begin{exercise}
+    Chứng minh quan hệ đồng luân giữa hai ánh xạ dây chuyền là một quan hệ tương đương.
+\end{exercise}
+\begin{proof}
+    Nhắc lại, hai ánh xạ dây chuyền $f,g:K\to L$ được gọi là đồng luân nếu tồn tại một họ các ánh xạ $s_n:K_n\to L_{n+1}$ sao cho 
+    \[f_n-g_n=s_{n-1}\partial_{n}^K+\partial_{n+1}^Ls_n~\forall n.\]
+    \begin{enumerate}
+        \item (Tính phản xạ). Với mọi $f:K\to L$, tồn tại $s_n=0$ với mọi $n$ sao cho $f-f=0=s_{n-1}\partial_{n}^K+\partial_{n+1}^Ls_n$. Tức $f\simeq f$.
+
+        \item (Tính đối xứng). Giả sử $f\simeq g$, tồn tại một họ các ánh xạ $s_n:K_n\to L_{n+1}$ sao cho 
+    \[f_n-g_n=s_{n-1}\partial_{n}^K+\partial_{n+1}^Ls_n~\forall n.\]
+        Chọn $t_n=-s_n$ với mọi $n$ thì 
+        
+    \[t_{n-1}\partial_{n}^K+\partial_{n+1}^Lt_n=-(s_{n-1}\partial_{n}^K+\partial_{n+1}^Ls_n)=-(f_n-g_n)=g_n-f_n~\forall n.\]
+    Do đó $g\simeq f$.
+
+        \item (Tính bắc cầu). Giả sử $f\simeq g$ và $g\simeq h$, khi đó tồn tại các họ ánh xạ $s_n:K_n\to L_{n+1}$ và $t_n:K_n\to L_{n+1}$ sao cho 
+    \[f_n-g_n=s_{n-1}\partial_{n}^K+\partial_{n+1}^Ls_n\text{ và } g_n-h_n=t_{n-1}\partial_{n}^K+\partial_{n+1}^Lt_n.\]
+    Do đó
+    \[f_n-h_n=(f_n-g_n)+(g_n-h_n)=(s_{n-1}+t_{n-1})\partial_{n}^K+\partial_{n+1}^L(s_n+t_n)\]
+    Chứng tỏ $f\simeq h$ qua dãy các đồng cấu $(s_n+t_n):K_n\to L_{n+1}$.
+    \end{enumerate}
+\end{proof}
+
+\begin{exercise}
+    \begin{enumerate}
+        \item Xác định tường minh đồng cấu nối của dãy khớp \[0\to (\Z,n)\xrightarrow{i} C(\Z,n)\xrightarrow{p} (\Z,n+1)\to 0.\]
+
+        \item Cho $f:K\to L$ là một ánh xạ dây chuyền. Xét dãy khớp
+        \[0\to L \to Cf \to K^{+} \to 0\]
+        trong đó $Cf$ là nón ánh xạ của $f$. Chứng minh rằng đồng cấu nối 
+        \[\partial_*:H_{n+1}K^+=H_nK\to H_nL\]
+        chính là đồng cấu $H(f)$ cảm sinh bởi $f$ trên đồng điều.
+    \end{enumerate}
+\end{exercise}
+\begin{proof}
+    \begin{enumerate}
+        \item Ta có
+        \[(\Z,n)_m=\begin{cases}
+            \Z &\text{ nếu } m =n\\
+            0 &\text{ nếu } m \neq n,
+        \end{cases}\text{ và } \partial_m=0~\forall m.\]
+        % \[(\Z,n+1)_m=\begin{cases}
+        %     \Z &\text{ nếu } m =n+1\\
+        %     0 &\text{ nếu } m \neq n+1,
+        % \end{cases}\]
+        Nhắc lại, với $f:K\to L$ là một ánh xạ dây chuyền thì 
+        \[
+(Cf)_n := L_n \oplus K_{n-1},
+\qquad
+\partial^{Cf}_n(y,x) := \big(\partial^L_n(y) + f_{n-1}(x),\; -\partial^K_{n-1}(x)\big).
+\]
+      Do đó với $K=L=(\Z,n)$ và $f=\id:(\Z,n)\to (\Z,n)$ (tức $f_n:\Z\to \Z, k\mapsto k)$ thì
+        \[C(\Z,n)_m=\begin{cases}
+            0 &\text{ nếu } m \neq n, n+1\\
+            (\Z,n)_{n}\oplus (\Z,n)_{n-1} = \Z \oplus 0\cong \Z &\text{ nếu } m = n\\
+            (\Z,n)_{n+1}\oplus (\Z,n)_{n} = 0 \oplus \Z \cong \Z &\text{ nếu } m = n+1
+        \end{cases}\]
+    và 
+    \[
+\partial^{Cf}_m(y,x) := \big(\partial^L_m(y) + f_{m-1}(x),\; -\partial^K_{m-1}(x)\big) = (x,0).\]
+
+    % Khi đó $i_m:(\Z,n)_{m}\to C(\Z,n)_{m}$ và $p_m:C(\Z,n)_m\to (\Z,n+1)_{m}$. Cụ thể 
+    % \[[i_m:(\Z,n)_{m}\to C(\Z,n)_{m}] = \begin{cases}
+    %     0\to 0 &\text{ nếu } m\neq n,n+1\\
+    %     \Z\to \Z\oplus 0,~k\mapsto (k,0) &\text{ nếu } m= n\\
+    %     0\to 0\oplus \Z  &\text{ nếu } m= n+1
+    % \end{cases}\]
+    % và
+    % \[[p_m:C(\Z,n)_{m}\to (\Z,n+1)_{m}] = \begin{cases}
+    %     0\to 0 &\text{ nếu } m\neq n,n+1\\
+    %     \Z\oplus 0\to 0 &\text{ nếu } m= n\\
+    %     0\oplus \Z\to \Z,~(0,k)\mapsto k &\text{ nếu } m= n+1
+    % \end{cases}\]
+    
+    Cho nên
+        \[0\to (\Z,n)_m\xrightarrow{i_m} C(\Z,n)_m\xrightarrow{p_m} (\Z,n+1)_m\to 0 \text{ bằng }\]
+        \[
+        \begin{cases}
+            0\to 0\xrightarrow{i_m} 0\xrightarrow{p_m} 0\to 0 &\text{ nếu }m\neq n,n+1\\
+            0\to \Z\xrightarrow{i_m} \Z\oplus 0\xrightarrow{p_m} 0\to 0 &\text{ nếu }m= n\\
+            0\to 0\xrightarrow{i_m} 0 \oplus \Z\xrightarrow{p_m} \Z\to 0 &\text{ nếu }m = n+1
+        \end{cases}\]
+    rõ ràng là các dãy khớp ngắn.
+
+    Từ đó 
+    \[H_m((\Z,n))=\begin{cases}
+        \Z &\text{ nếu } m=n\\
+        0 &\text{ nếu } m\neq n
+    \end{cases}\]
+    \[H_m((\Z,n+1))=\begin{cases}
+        \Z &\text{ nếu } m=n+1\\
+        0 &\text{ nếu } m\neq n+1
+    \end{cases}\]
+    \[H_m(C(\Z,n))=0~\forall m.\]
+    Dẫn đến đồng cấu nối
+    \[\partial_*:H_{n+1}(\Z,n+1)=\Z\to H_n(\Z,n)=\Z,~k\mapsto k\]
+
+
+    \item Ta có $(Cf)_n=L_n \oplus K_{n-1}$ và $\partial^{Cf}_n(y,x) = \big(\partial^L_n(y) + f_{n-1}(x),\; -\partial^K_{n-1}(x)\big)$.
+
+    Đặt \[q_n:K^+_n=K_{n-1}\to (Cf)_n=L_n\oplus K_{n-1}, x\mapsto (0,x)\]
+    và 
+    \[j_n:(Cf)_n=L_n\oplus K_{n-1}\to L_n, (y,x)\mapsto y.\]
+    Khi đó 
+    \begin{itemize}
+        \item $j_n\circ i_n(y)=j_n(y,0)=y$ nên $j\circ i =  id_L$.
+
+        \item $p_n\circ q_n(x)=p_n(0,x)=x$ nên $p\circ q = \id_{K^+}$.
+
+        \item Trên $(Cf)_n$ ta có $(i\circ j+q\circ q)(y,x)=i(j(y,x))+q(p(y,x))=(y,0)+(0,x)=(y,x)$. Nên $i\circ j+q\circ p=\id_{Cf}$.
+    \end{itemize}
+    Đặt $d_n=j_{n-1}\circ \partial_{Cf}\circ q_n:K_n^+\to L_{n-1}$. Ta sẽ chứng minh $d=\{d_n\}_n:K^+\to L$ là một ánh xạ dây chuyền. Thật vậy, ta có
+    \begin{align*}
+        i\circ(\partial_{L}\circ d)
+        &=(i\circ \partial_L)\circ j\circ \partial_{Cf}\circ q\\
+        &=\partial_{Cf}\circ (i\circ j)\circ \partial_{Cf}\circ q\\
+        &= \partial_{Cf}\circ (\id_{Cf}-qp)\circ \partial_{Cf}\circ q\\
+        &= -\partial_{Cf}\circ q\circ (p\circ \partial_{Cf})\circ q\\
+        &= -\partial_{Cf}\circ q\circ \partial_{K^+}\circ (\underbrace{p\circ q}_{\id_{K^+}})\\
+        &= -\partial_{Cf}\circ q\circ \partial_{K^+}\\
+        &= -(i\circ j + q\circ p)\circ \partial_{Cf}\circ q\circ \partial_{K^+}\\
+        &= -i\circ (j\circ \partial_{Cf}\circ q)\circ \partial_{K^+}-q\circ \partial_{K^+}\circ (p\circ q)\circ \partial_{K^+}\\
+        &= i\circ (-d\partial_{K^+}).
+    \end{align*}
+    Mà $i$ đơn ánh nên $\partial_L\circ d=-d\circ \partial_{K^+}$. Do đó $d$ là một đồng cấu dây chuyền. 
+    
+    Hơn nữa, với $z\in ZK^+$ ta có
+    \[\partial_*[z]=[i^{-1}\circ \partial_{Cf}\circ q(z)]=[j\circ \partial_{Cf}\circ q(z)]=[dz]=d_*[z].\]
+    Từ đó ta thu được điều phải chứng minh.
+    \end{enumerate}
+    
+\end{proof}

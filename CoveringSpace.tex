@@ -1,0 +1,256 @@
+\section{Không gian phủ}
+\begin{proposition}
+    Hai ánh xạ hằng $f:X\to Y, x\mapsto p$ và $g:X\to Y, x\mapsto q$ là tương đương đồng luân nếu và chỉ nếu $p,q$ thuộc cùng một thành phần liên thông đường của không gian $Y$.
+\end{proposition}
+\begin{proof}
+    Nếu tồn tại đường liên tục $\gamma:I\to Y, 0\mapsto p, 1\mapsto q$ thì $H: f\simeq g$, trong đó ánh xạ liên tục $H:X\times I\to Y, (x,t)\mapsto \gamma(t)~\forall x\in X$ thoả $H(x,0)=\gamma(0)=p=f(x), H(x,1)=q=g(x)~\forall x\in X$.
+
+    Ngược lại, nếu $H:f\simeq g$, cố định $x_0\in X$ thì $H_{x_0}(t)=H(x_0,t)$ là một đường liên tục trong $Y$ nối $H_{x_0}(0)=H(x_0,0)=f(x_0)=p$ và $H_{x_0}(1)=H(x_0,1)=g(x_0)=q$.
+\end{proof}
+
+\begin{proposition}
+    Cho $E$ là một không gian tuyến tính định chuẩn và $Y\subset E$. Giả sử $f,g:X\to Y$ là các ánh xạ liên tục và với mọi $x\in X$ thì $[f(x),g(x)]:=\{(1-t)f(x)+tg(x):t\in [0,1]\} \subset Y$. Khi đó $f\simeq g$.
+\end{proposition}
+\begin{proof}
+    Do $f,g$ là các ánh xạ liên tục và $[f(x),g(x)]\subset Y$ nên $f\simeq g$ qua ánh xạ liên tục $H:X\times I\to Y, (x,t)\mapsto (1-t)f(x)+tg(x)$ thoả mãn $H(x,0)=f(x), H(x,1)=g(x)~\forall x\in X$. 
+
+    Nói riêng, trong trường hợp này $f,g$ được gọi là \textit{đồng luân tuyến tính}(linear homotopy). Với mỗi $x_0\in X$ cố định và cho $t\in I=[0,1]$ thì điểm $H(x_0,t)$ "di chuyển" với tốc độ hằng trên đoạn thằng nối $f(x_0)$ và $g(x_0)$.
+\end{proof}
+Từ đó ta có các kết luận tổng quát sau
+\begin{enumerate}
+    \item Với $E$ là một không gian tuyến tính định chuẩn, hai ánh xạ liên tục bất kỳ $f,g:X\to E$ đều đồng luân với nhau.
+
+    Nói riêng, mọi ánh xạ liên tục $f:X\to E$ đều đồng luân với ánh xạ hằng $0$ qua ánh xạ đồng luân $H(x,t)=(1-t)f(x)+t\cdot 0= (1-t)f(x)~\forall (x,t)\in X\times I$.
+    \item (Poincare-Bohl) Nếu $f,g:X\to E-\{0\}$ là hai ánh xạ thoả mãn $|f(x)-g(x)|\leq |f(x)|$ với mọi $x\in X$ thì $f\simeq g$.
+
+    Nhận xét rằng $[f(x),g(x)]\subset E-\{0\}$ với mọi $x\in X$, vì nếu giả sử phản chứng tồn tại $x\in X$ mà $0\in [f(x),g(x)]$ thì tồn tại $t\in (0,1)$ sao cho $0=(1-t_0)f(x)+t_0g(x)$, tức $f(x)=t_0(f(x)-g(x))$. Suy ra $|f(x)-g(x)|=\dfrac{1}{t_0}|f(x)|\geq |f(x)|$, mâu thuẫn này bác bỏ giả thiết phản chứng. Nghĩa là $[f(x),g(x)]\subset E$ với mọi $x\in X$. Vì vậy $f$ đồng luân tuyến tính với $g$.
+\end{enumerate}
+\begin{remark}
+    Nếu $f,g:X\to Y$ là các ánh xạ liên tục mà $f(X)$ và $g(X)$ chứa trong hai thành phần liên thông khác nhau của $Y$, khi đó $f$ và $g$ không đồng luân.
+\end{remark}
+\begin{proposition}
+    Cho $f,f':X\to Y$ và $g,g':Y\to Z$ là các ánh xạ liên tục. Nếu $f\simeq f',~g\simeq g'$ thì $g\circ f\simeq g'\circ f'$. Nói cách khác phép hợp thành ánh xạ bảo toàn tính đồng luân.
+\end{proposition}
+\begin{proof}
+    Giả sử $H: f\simeq f'$ và $K:g \simeq g'$. Khi đó $g\circ f \simeq g'\circ f'$ với ánh xạ liên tục $L(x,t)=K(H(x,t),t)$ thoả mãn $L(x,0)=K(H(x,0),0)=K(f(x),0)=g(f(x))=(g\circ f)(x)$ và $L(x,1)=K(H(x,1),t)=K(f'(x),1)=g'(f'(x))=(g'\circ f')(x)$.
+
+    Cách khác, ta thấy 
+    \begin{itemize}
+        \item $g\circ H: g\circ f \simeq g\circ f'$
+        \item $L: g \circ f' \simeq g'\circ f'$ với $L(x,t)=K(f'(x),t)$.
+        \item Quan hệ đồng luân là một quan hệ tương đương nên theo tính chất bắc cầu ta thu được $g\circ f \simeq g'\circ f'$.
+    \end{itemize}
+
+    Vì vậy, nếu $f:X\to Y$ và $g:Y\to Z$ thì \[[X,Y]\times [Y,Z]\to [X,Z], ([f],[g])\mapsto [g]\circ [f]:=[g\circ f].\] Rõ ràng dựa vào chứng minh trên thì đây là một định nghĩa tốt, không phụ thuộc vào cách chọn phần tử đại diện.
+\end{proof}
+\subsection{Các trường vector trên mặt cầu}
+\begin{proposition}
+    Cho $f,g:X\to S^n$ là các ánh xạ liên tục, nếu $f(x)\neq -g(x)~\forall x\in X$ thì $f\simeq g$.
+\end{proposition}
+\begin{proof}
+    Đầu tiên ta có nhận xét với mọi $x\in X$ và với mọi $t\in I$ thì $(1-t)f(x)+tg(x) \neq 0$, vì nếu ngược lại tồn tại $x_0 \in X, t_0 \in I$ sao cho $(1-t_0)f(x_0)+t_0g(x_0)=0$ tức $f(x_0)=\dfrac{-t_0}{1-t_0}g(x_0)$ (rõ ràng $t_0\neq 1$ vì nếu $t_0=1$ thì $0=g(x_0)\in S^n$, vô lý). Suy ra $1=\norm{f(x_0)}=\dfrac{t_0}{1-t_0}\norm{g(x_0)}=\dfrac{t_0}{1-t_0}$, tức $t_0=\dfrac{1}{2}$. Dẫn đến $0=(1-t_0)f(x_0)+t_0g(x_0)=\dfrac{1}{2}(f(x_0)+g(x_0))$, tức $f(x_0)=-g(x_0)$, mâu thuẫn với giả thiết. 
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.4\linewidth]{figure 1.png}
+    \end{figure}
+    Bây giờ, xét ánh xạ liên tục 
+    \[H:X\times I \to S^n,~(x,t)\mapsto \dfrac{(1-t)f(x)+tg(x)}{\norm{(1-t)f(x)+tg(x)}}\]
+    thoả mãn $H(x,0)= \dfrac{f(x)}{\norm{f(x)}}=\dfrac{f(x)}{1}=f(x)$ và $H(x,1)= \dfrac{g(x)}{\norm{g(x)}}=\dfrac{g(x)}{1}=g(x)$. Hay $H: f\simeq g$.
+
+    Nói rõ hơn thì khi $t\in [0,1]$ thì $H(x,t)$ chính là cung nhỏ nhất trên $S^n$ nối $f(x)$ và $g(x)$.
+\end{proof}
+
+\begin{remark}
+    Điều kiện $f(x)\neq -g(x)$ với mọi $x\in X$ có thể diễn đạt bởi $\norm{f(x)-g(x)}<2$ với mọi $x\in X$. Do đó ta thu được các kết quả sau
+    \begin{enumerate}
+        \item Nếu $f:S^n \to S^n$ không có điểm bất động (tức$f(x)\neq x$ với mọi $x$) thì $f$ đồng luân với ánh xạ $\alpha: S^n\to S^n, x\mapsto -x$.
+
+        \item Nêú $f:S^n\to S^n$ thoả mãn $(x)\neq -x$ với mọi $x\in S^n$ thì $f\simeq \id_{S^n}$.
+    \end{enumerate}
+\end{remark}
+\begin{proposition}
+    Nếu $n$ lẻ thì ánh xạ đối cực $\alpha:S^n\to S^n, x\mapsto -x$ đồng luân với ánh xạ đồng nhất $\id_{S^n}$.
+\end{proposition}
+\begin{proof}
+    Với $n=2k-1$ lẻ thì $S^n\subset \R^{2k}$, ta xem điểm $z=(x_1,y_1,x_2,y_2,\ldots,x_k,y_k) \in S^n$ như là $z=(z_1,\ldots,z_k)$ với $z_j=x_j+iy_j$  thoả mãn $|z_1|^2+\ldots+|z_k|^2=1$.
+
+    Với mỗi số phức $u\in S^1$ thì $|u|=1$ và với mỗi $z=(z_1,\ldots,z_k)\in S^n$ ta định nghĩa $u\cdot z:=(u\cdot z_1,\ldots,u\cdot z_k)$ và ánh xạ liên tục $H:S^n\times I \to S^n, (z,t)\mapsto e^{i\pi t}\cdot z$ thoả mãn $H(z,0)=z=\id_{S^n}, H(z,1)=-z=\alpha(z)$. Chứng tỏ $\id_{S^n}\simeq \alpha$.
+\end{proof}
+\begin{proposition}
+    Nếu $n$ chẵn thì ánh xạ đối cực $\alpha:S^n\to S^n, x\mapsto -x$ không đồng luân với $\id_{S^n}$.
+\end{proposition}
+\begin{proposition}
+    Nếu tồn tại một trường vector tiếp tuyến liên tục khác không trên $S^n$ thì ánh xạ đối cực $\alpha:S^n \to S^n, x\mapsto -x$ đồng luân với ánh xạ đồng nhất $\id_{S^n}$.
+\end{proposition}
+\begin{proof}
+    Giả sử $v:S^n \to \R^{n+1}$ là một trường vector liên tục khác không tại mọi điểm. Ta định nghĩa \[f:S^n \to S^n, x\mapsto \dfrac{x+v(x)}{\norm{x+v(x)}}.\]
+    \begin{figure}[!htp]
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure 2.png}
+    \end{figure}
+    Ta có $f$ là liên tục và $f(x) \neq x$ với mọi $x$. Do đó $f\simeq \alpha$. Mặt khác ánh xạ \[H:S^n \times I \to S^n, (x,t)\mapsto \dfrac{x+tv(x)}{\norm{x+tv(x)}}\] là một đồng luân giữa $\id_{S^n}$ và $f$. Kết hợp với tính bắc cầu của quan hệ đồng luân cho ta $\id_{S^n}\simeq \alpha$.
+\end{proof}
+Vậy nếu $n$ lẻ $\Rightarrow $ tồn tại một trường vector tiếp tuyến liên tục khác không trên $S^n$ là $v:S^n\to S^n, (x_1,\ldots,x_k, y_1,\ldots,y_k)\mapsto (-y_1,\ldots,-y_k,x_1,\ldots,x_k) \Rightarrow \alpha \simeq \id_{S^n}$.
+
+Ta sẽ chứng minh mệnh đề dứoi đây sau 
+\begin{proposition}
+    Tồn tại một trường vector tiếp tuyến liên tục khác không trên $S^n$ khi và chỉ khi $n$ lẻ.
+\end{proposition}
+
+\subsection{Kiểu đồng luân}
+Nhắc lại, ánh xạ liên tục $f:X\to Y$ được gọi là một tương đương đồng luân nếu tồn tại ánh xạ liên tục $g:Y\to X$ sao cho $g\circ f\simeq \id_X$ và $f\circ g\simeq \id_Y$. Khi đó $X$ và $Y$ được gọi là tương đương đồng luân hay cùng kiểu đồng luân. Rõ ràng quan hệ tương đương đồng luân là một quan hệ tương đương.
+
+\begin{example}
+    $S^n \simeq \R^{n+1}-\{0\}$. 
+
+    Thật vậy, xét ánh xạ nhúng $i:S^n \to \R^{n+1}-\{0\}, x\mapsto x$ và phép chiêú $r: \R^{n+1}-\{0\}\to S^n, y \mapsto \dfrac{y}{\norm{y}}$ thoả mãn 
+    \[(r\circ i)(x)=r(x)=\dfrac{x}{\norm{x}}=x=\id_{S^n}(x)\]
+    \[(i\circ r)(y)=i(y/\norm{y})=y/\norm{y} \simeq \id_{\R^{n+1}-\{0\}}(y)\] vì tồn tại $H:\R^{n+1}\setminus\{0\} \times I \to \R^{n+1}\setminus\{0\}, (y,t)\mapsto (1-t)\dfrac{y}{\norm{y}}+ty$. 
+
+    Vậy, $S^n \simeq \R^{n+1}-\{0\}$.
+
+    Hơn nữa, từ chứng minh trên ta cũng thu được \[S^n \simeq B^{n+1}\setminus\{0\}.\]
+\end{example}
+\begin{remark}
+    Nếu $f:X\to Y$ là một đồng phôi thì hiển nhiên $X\simeq Y$.
+\end{remark}
+\begin{example}
+    Nếu $X\simeq X'$ và $Y\simeq Y'$ thì $\# [X,Y] =  \# [X',Y']$. Thật vậy, với $f: X \simeq Y$ và $g: X'\simeq Y'$, tồn tại một song ánh giữa $[X,Y]$ và $[X',Y']$ là
+    \[[X,Y]\to [X',Y'], [\phi]\mapsto [g\circ \phi \circ f].\]
+\end{example}
+\subsection{Không gian co rút được}
+\begin{definition}
+    Một không gian topo $X$ được gọi là co rút được nếu nó cùng kiểu đồng luân với không gian chỉ gồm một điểm.
+\end{definition}
+\begin{proposition}
+    Không gian topo $X$ là co rút được nếu và chỉ nếu ánh xạ đồng nhất $\id_X:X\to X$ đồng luân với một ánh xạ hằng $X\to X$ nào đó.
+\end{proposition}
+\begin{proof}
+    Nếu $X$ là co rút được thì $X\simeq \{p\}$, khi đó tồn tại các ánh xạ liên tục $f:X\to \{p\}, x\mapsto p$ và $g:\{p\}\to X, p \mapsto x_0$ sao cho $g\circ f \simeq \id_X$, mà $(g\circ f)(x)=x_0 = f_{x_0}(x)$ tức $g\circ f = f_{x_0}$. Do đó $\id_X \simeq f_{x_0}$.
+
+    Ngược lại, nếu $\id_X \simeq f_{x_0}$, xét các ánh xạ liên tục
+    \[\phi: X\to \{p\}, x\mapsto p \text{ và } \psi: \{p\}\to X, p \mapsto x_0\]
+    thoả mãn $(\psi\circ \phi)(x)=x_0 = f_{x_0}(x)$, và $(\phi \circ \psi)(p)=p=\id_{\{p\}}(p)$. Điều này nghĩa là $\psi \circ \phi = f_{x_0}\simeq \id_X$ và $\phi \circ \psi \simeq \id_{\{p\}}$. Vậy $X\simeq \{p\}$.
+\end{proof}
+\begin{corollary}
+    Một không gian co rút được là liên thông đường.
+\end{corollary}
+\begin{proof}
+    Thật vậy, giả sử $X$ là một không gian co rút được thì $\id_X \simeq f_{x_0}$, với $x_0 \in X$ nào đó. Khi đó, với mỗi $a, b\in X$, gọi $H: \id_X\simeq f_{x_0}$ thì ánh xạ $H_a: I \to X, t \mapsto H(a,t)$ là một đường trong $X$ nối điểm $a= H(a,0)=\id_X(a)=a$ và $H(a,1)=f_{x_0}(a)=x_0$. Tương tự thì $H_b: I \to X, t \mapsto H(b,1-t)$ là một đường trong $X$ nối $H(b,1)=f_{x_0}(b)=x_0$ và $H(b,0)=\id_{X}(b)=b$. Rõ ràng ánh xạ 
+    \[K: I \to X, t\mapsto \begin{cases}
+        H_a(2t) = H(a,2t),\quad t \in [0,1/2]\\
+        H_b(2t-1)=H(b, 2-2t), \quad t \in [1/2,1]
+    \end{cases}\]
+    là một đường liên tục trong $X$ nối $a,b$. Nghĩa là $X$ liên thông đường.
+\end{proof}
+\begin{proposition}
+    Nếu hoặc $X$ hoặc $Y$ là co rút được thì mọi ánh xạ liên tục $f:X\to Y$ đồng luân với ánh xạ hằng.
+\end{proposition}
+\begin{proof}
+    Nếu $X$ là co rút được thì $\id_X \simeq f_{x_0}$ nào đó. Giả sử $H:X\times I \to X$ là một ánh xạ đồng luân giữa $\id_X$ và ánh xạ hằng $f_{b}:X\to Y, x\mapsto b$. Khi đó với mọi ánh xạ liên tục $f: X\to Y$ thì $f\circ H: X\times I \to Y$ là một ánh xạ liên tục thoả mãn $(f\circ H)(x,0)=f(H(x,0))=f(\id_X(x))=f(x)$ và $(f\circ H)(x,1)=f(H(x,1))=f(f_{b}(x))=f(b):=d=f_d(x)$ với mọi $x\in X$, là một đồng luân giữa $f$ và ánh xạ hằng $f_b:X\to Y, x\mapsto b$.
+
+    Còn nếu $Y$ là co rút được thì tồn tại phép đồng luân $K:Y\times I \to Y$ mà giữa $\id_Y$ và ánh xạ hằng $g_c: Y\to Y, y \mapsto c$ nào đó. Khi đó ánh xạ
+    \[L:X\times I \to Y, (x,t)\mapsto K(f(x),t)\]
+    là liên tục thoả mãn $L(x,0)=K(f(x),0)=\id_Y(f(x))=f(x)$ và $L(x,1)=K(f(x),1)=g_c(f(x))=c = g_c(x)$ với mọi $x\in X$, thế nên $L$ là một phép đồng luân giữa $f$ và ánh xạ hằng $g_c$.
+\end{proof}
+\begin{corollary}
+\begin{enumerate}
+    \item Nếu $X$ là co rút được và $Y$ là một không gian topo liên thông đường thì bất kỳ hai ánh xạ liên tục $f,g:X\to Y$ đều đồng luân với nhau. 
+    
+    \item Nếu $Y$ là co rút được thì với mọi không gian $X$, hai ánh xạ liên tục $f,g:X\to Y$ đều đồng luân với nhau.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+    \begin{enumerate}
+        \item Nếu $X$ là co rút được thì mọi ánh xạ liên tục $f,g:X\to Y$ đều đồng luân với một ánh xạ hằng nào đó, giả sử là $f\simeq f_a:X\to Y, x\mapsto a$ và $g\simeq g_b:X\to Y, x\mapsto b$. Mặt khác $Y$ là liên thông đường nên với $a,b \in Y$, tồn tại ánh xạ liên tục $\gamma:I\to Y$ sao cho $\gamma(0)=a, \gamma(1)=b$. Điều này có nghĩa là $f_a\simeq g_b$ bởi phép đồng luân $H:X\times I \to Y, (x,t)\mapsto (1-t)f_a(x)+tg_b(x)=(1-t)a+tb \in [a,b]\subset Y$. Vậy $f \simeq f_a \simeq g_b\simeq g$.
+
+        \item Nếu $Y$ là co rút được, khi đó $\id_Y \simeq f_a: Y\to Y, y\mapsto a$ nào đó. Tức tồn tại phép đồng luân $F:Y\times I \to Y$ mà $F(y,0)=\id_Y(y)=y$ và $F(y,1)=f_a(y)=a$ với mọi $y\in Y$. Khi đó với mọi ánh xạ liên tục $f,g:X\to Y$, ánh xạ
+        \[L:X\times I \to Y, (x,t)\mapsto \begin{cases}
+            F(f(x),2t) \quad t \in [0,1/2]\\
+            F(g(x),2-2t) \quad t \in [1/2,1]
+        \end{cases}\]
+        thoả mãn $L(x,0)=F(f(x),0)=\id_Y(f(x))=f(x), L(x,1)=F(g(x),0)=\id_{g(x)}=g(x)$, tại $t = 1/2:  F(f(x),1)=f_a(f(x))=a, F(g(x), 1)=f_a(g(x))=a$, do đó là một phép đồng luân giữa $f$ và $g$.
+    \end{enumerate}
+\end{proof}
+\begin{remark}
+    \begin{enumerate}
+        \item (Stars). Một tập con $X$ của không gian định chuẩn $E$ được gọi là \textit{hình sao} tâm $p$ nếu với mọi $x\in X$, đoạn thẳng $[p,x]$ chứa trong $X$. Nếu $x$ là một hình sao với đỉnh $p$ thì tồn tại một đồng luân giữa $\id_X$ và ánh xạ hằng $X\mapsto \{p\}$ là $H:X\times I \to X, (x,t)\mapsto (1-t)x+tp$. Vì vậy, mọi hình sao là co rút được.
+
+        \item (Convex set). Một tập con $X$ của không gian định chuẩn $E$ được gọi là lồi nếu với mọi $x,y\in X$ thì $[x,y]=\{(1-t)x+ty:t\in [0,1]\} \subset X$. Một tập lồi là một tập hình sao với tâm taị mọi điểm thuộc nó và do đó là co rút được.
+
+        \item Nếu $X$ là một không gian co rút được thì với mọi $Y$, tích Descartes $X\times Y$ cùng kiểu đồng luân với $Y$. Thật vậy, vì $X$ co rút được nên tồn tại phép đồng luân $H:\id_X \simeq f_p:X\to X, x\mapsto p$. Khi đó ánh xạ $f:X\times Y \to Y, (x,y)\mapsto y$ và $g:Y\to X\times Y, y\mapsto (p,y)$ là tương đương đồng luân vì $f\circ g = \id_Y$ và hơn nữa $K(x,y,t)=(H(x,t),y)$ là một phép đồng luân giữa ánh xạ $\id_{X\times Y}$ và $g\circ f: X\times Y \to X\times Y, (x,y)\mapsto (p,y)$. Vì $K(x,y,0)=(H(x,0),y)=(x,y)=\id_{X\times Y}(x,y)$ và $K(x,y,1)=(H(x,1),y)=(p,y)=(g\circ f)(x,y)$.
+
+        Nói riêng, nếu cả $X$ và $Y$ đều co rút được thì $X\times Y$ cũng là co rút được.
+    \end{enumerate}
+\end{remark}
+\subsection{Đồng luân và ánh xạ mở rộng}
+Cho trước một ánh xạ liên tục $f:A\to Y$ với $A$ là một tập đóng trong không gian topo $X$. Ta sẽ nghiên cứu về khả năng mở rộng $f$ thành $\overline{f}:X\to Y$ sao cho $\overline{f}|_A=f$.
+
+Khi $X$ là một không gian chuẩn tắc và $Y$ là một khoảng trong $\R$ thì định lý Tietze và bổ đề Urysohn đã chứng minh được có một mở rộng như trên.
+
+\begin{proposition}
+    Một ánh xạ liên tục $f:S^n\to X$ mở rộng liên tục lên hình cầu đóng $B^{n+1}$ nếu và chỉ nếu nó đồng luân với ánh xạ hằng.
+\end{proposition}
+\begin{proof}
+    Xét ánh xạ liên tục $\phi:S^n\times I\to B^{n+1}, (x,t)\mapsto (1-t)x + t \cdot 0 =  (1-t)x$ thoả mãn $\phi(x,0)=x$ và $\phi(x,1)=0$ với mọi $x\in S^n$. 
+
+    Bây giờ, giả sử $\overline{f}:B^{n+1}\to X$ là một ánh xạ liên tục và là một mở rộng của $f:S^n\to X$. Xét ánh xạ $H=\overline{f}\circ \phi: S^n\times I\to X$ là một ánh xạ liên tục thoả mãn $H(x,0)=\overline{f}(\phi(x,0))=\overline{f}(x)$ và $H(x,1)=\overline{f}(\phi(x,1))=\overline{f}(0):=a$. Tức $H:f\simeq f_a:S^n \to X, x\mapsto a$.
+
+    Ngược lại, giả sử $H:S^n\times I\to X$ là một đồng luân giữa $f$ và một ánh xạ hằng, tức $H(x,0)=f(x)$ và $H(x,1)=x_0\in X$. Mỗi điểm $y\in B^{n+1}\setminus \{0\}$ có thể viết duy nhất dưới dạng $y =  (1-t)x$ với $x\in S^n, t\in [0,1)$. Ta định nghĩa hàm 
+    \[\overline{f}:B^{n+1}\to X, y \mapsto \begin{cases}
+        \overline{f}((1-t)x)=H(x,t),\quad y \neq 0\\
+        x_0,\quad y=0.
+    \end{cases}\]
+    Khi đó với mỗi $x\in S^n$ ta có $\overline{f}((1-0)x)=H(x,0)=f(x)$, dẫn đến $\overline{f}$ là một mở rộng của $f$. Do đó ta chỉ cần chứng minh $\overline{f}$ là liên tục. Thật vậy, nhắc lại rằng nếu $K,L\subset \R^m$ là các tập compact và $\varphi:K\to L$ liên tục và toàn ánh thì ánh xạ $g:L\to X$ là liên tục nếu và chỉ nếu $g\circ \varphi:K\to X$ là liên tục. Áp dụng nhận xét trên ta thấy $H=\overline{f}\circ \phi$ là liên tục dẫn đến $\overline{f}$ là liên tục.
+\end{proof}
+\begin{remark}
+    Nếu $H:S^n\times I\to X$ là một đồng luân giữa $f$ và hằng số $p\in X$ thì mở rộng $\overline{f}:B^{n+1}\to X$ của $f$ được cho bởi \[\overline{f}(y)=\begin{cases}
+        H\left(\dfrac{x}{\norm{x}},1-\norm{x}\right),\quad x\in B^{n+1}\setminus \{0\}\\
+        p,\quad x=0
+    \end{cases}\]
+\end{remark}
+Bây giờ, với $X$ là một không gian topo và $Y$ là một không gian con của $X$. Ánh xạ liên tục $r:X\to Y$ được gọi là một phép \textit{co rút} nếu $r(y)=y$ với mọi $y\in Y$, tức $r|_Y=\id_Y$. Do đó $r$ chính là một mở rộng liên tục của ánh xạ đồng nhất $\id_Y$. Hay nói cách khác $Y=\{y\in X:r(y)=y\}$. Từ đó nếu $X$ là Haussdorff thì mọi co rút $Y\subset X$ là một tập con đóng của $X$.
+\begin{example}
+    \begin{enumerate}
+        \item Mọi điểm là một co rút của bất kỳ không gian nào chứa nó. Với $x_0 \in X$ không gian con $\{x_0\}\times Y$ là một co rút của không gian tích $X\times Y$. Nếu $X$ là liên thông và $Y$ là một tập con không liên thông của $X$ thì $Y$ không là một co rút của $X$. 
+        
+        \item Nếu $X=X_1\cup X_2$ là hợp của hai tập con đóng với $X_1\cap X_2=\{p\}$ thì $X_1$ và $X_2$ đều là các co rút của $X$.
+
+        \item Phép chiếu $r:\R^{n+1}\setminus\{0\}\to S^n, x\mapsto \dfrac{x}{\norm{x}}$ là một phép co rút.
+
+        \item Ánh xạ liên tục $r:X\to X$ thoả mãn $r\circ r=r$ là một phép co rút của $X$ đến không gian con $Y=r(X)$.
+    \end{enumerate}
+\end{example}
+Cho $Y\subset \R^n$, ta nói $Y$ là một co rút lân cận Euclid hoặc ENR nếu tồn tại một phép co rút $r:V\to Y$ với $V$ là một lân cận của $Y$ trong $\R^n$.
+\begin{example}
+    Nếu $Y\subset \R^n$ là một co rút của $\R^n$ thì $Y$ là một co rút của bất cứ lân cận nào của nó trong $\R^n$. Mặt khác, mặt cầu $S^n\subset \R^{n+1}$ không là một co rút của $\R^{n+1}$ nhưng lại là một co rút của lân cận $V=\R^{n+1}\setminus\{0\}$ của nó. Vì vậy, $S^n$ là một ENR.
+\end{example}
+\begin{proposition}
+    Cho $Y\subset \R^n$ là một không gian compact kiểu ENR. Khi đó tồn tại $\varepsilon > 0$ sao cho bất kỳ hai ánh xạ liên tục $f,g:X\to Y$ thoả mãn $\norm{f(x)-g(x)}<\varepsilon$ với mọi $x\in X$ thì chúng đồng luân với nhau. 
+\end{proposition}
+\begin{proof}
+    Giả sử $r:V\to Y$ là một phép co rút của lân cận $V\supset Y$. Vì $Y$ là compact nên $\varepsilon := \dist(Y,\R^n-Y)>0$. Nghĩa là nêú $y \in Y, z\in \R^n$ và $\norm{y-z}<\varepsilon$ thì $z\in V$ và đoạn thẳng $[y,z] \subset V$. Bây giờ, với $f,g:X\to Y$ là hai ánh xạ liên tục thoả mãn $\norm{f(x)-g(x)}<\varepsilon$ với mọi $x\in X$. Theo trên thì $[f(x),g(x)]=\{(1-t)f(x)+tg(x):t\in I\}\subset V$. Nghĩa là ánh xạ liên tục 
+    \[H:X\times I \to Y, (x,t)\mapsto r[(1-t)f(x)+tg(x)]\]
+    là một đồng luân giữa $f$ và $g$.
+\end{proof}
+\begin{proposition}
+    Cho $Y\subset \R^n$ kiểu ENR và $A\subset X$ là một tập con đóng của một không gian chuẩn tắc (tức mọi tập $\{p\}$ đóng và với mọi hai tập con đóng rời nhau luôn có hai lân cận mở rời nhau của chúng). Mọi ánh xạ liên tục $f:A\to Y$ đều có thể mở rộng liên tục lên một lân cận của $A$ trong $X$. 
+\end{proposition}
+\begin{proof}
+    Giả sử $r:V\to Y$ là một phép co rút của một lân cận $V \supset Y$. Theo định lý mở rộng của Tietze và Urysohn, ta có thể coi $f$ là một ánh xạ từ $A$ vào $\R^n$ và $f$ có một mở rộng liên tục là $\varphi:X\to \R^n$. Vì vậy, $U:=\varphi^{-1}(V)$ là một lân cận của $A$ trong $X$ và ánh xạ liên tục $\overline{f}=r\circ (\varphi|_U): U \to Y$ là một mở rộng của $f$ lên một lân cận $U$.
+\end{proof}
+\begin{proposition}[Borsuk]
+    Cho $Y\subset \R^n$ là một không gian kiểu ENR, cho $A$ là một tập con đóng của không gian metric $X$ và $f,g:A\to Y$ là hai ánh xạ liên tục đồng luân với nhau. Nếu $f$ có một mở rộng liên tục $\overline{f}:X\to Y$ thì $g$ cũng có một mở rộng. Hơn nữa, mọi đồng luân giữa $f$ và $g$ đều có thể mở eoongj thành một đồng luân giữa $\overline{f}$ và một mở rộng của $g$.
+\end{proposition}
+\begin{proof}
+    Giả sử $H:A\times I\to Y$ là một phép đồng luân giữa $f$ và $g$. Định nghĩa ánh xạ liên tục $f_1:(X\times 0)\cup (A\times I)\to Y, (x,0)\mapsto \overline{f}(x)$ với mọi $x\in X$ và $f_1|_{(A\times I)}=H$. Theo mệnh đề 2.20 thì $f_1$ có thể mở rộng liên tục lên một lân cận $W \supset X\times I$. Vì $I$ là compact nên tồn tại tập mở $U\supset A$ trong $X$ thoả mãn $W\supset (X\times 0)\cup (U\times I)$. Do đó $f$ có một mở rộng liên tục $f_1:(X\times 0)\cup (U\times I)\to Y$. Xét $\lambda: X\to [0,1]$ là một hàm Urysohn của cặp $(A,X-U)$, tức $f$ là ánh xạ liên tục bằng $1$ tại mọi điểm trong $A$ và bằng $0$ tại mọi điểm trong $X-U$. Từ đó, ta được mở rộng $\overline{H}:X\times I\to Y$ của phép đồng luân $H$ được định nghĩa bởi $\overline{H}(x,t)=f_2(x,\lambda(x)\cdot t)$.
+\end{proof}
+\begin{corollary}
+    Cho $Y\subset \R^n$ là một không gian co rút được kiểu ENR. Mọi ánh xạ liên tục $f:A\to Y$ với $A$ là một tập con đóng của không gian metric $X$, có một mở rộng liên tục $\overline{f}:X\to Y$.
+\end{corollary}
+\begin{corollary}
+    Cho $Y$ là một không gian kiểu ENR và $A\subset X$ là một tập con đóng và co rút được của không gian metric $X$. Khi đó mọi ánh xạ liên tục $f:A\to Y$ đều có một mở rộng liên tục $\overline{f}:X\to Y$.
+\end{corollary}
+\begin{corollary}
+    Cho $X$ là một không gian metric co rút được, $A\subset X$ là một tập con đóng và $Y\subset \R^n$ là một không gian kiểu ENR. Một ánh xạ liên tục $f:A\to Y$ có một mở rộng $\overline{f}:X\to Y$ khi và chỉ khi nó đồng luân với một ánh xạ hằng.
+\end{corollary}

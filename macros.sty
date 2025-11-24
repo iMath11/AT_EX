@@ -1,0 +1,151 @@
+\ProvidesPackage{macros} % Định nghĩa gói macros
+
+%---------------------------------------------------------------
+% Định nghĩa chế độ draft
+\newif\if@myfiledraft
+\DeclareOption{draft}{\@myfiledrafttrue}
+\ProcessOptions\relax
+
+\if@myfiledraft
+  \newcommand{\myterm}[1]{\emph{#1}\marginpar{\textbf{TERM:} #1}}
+\else
+  \newcommand{\myterm}[1]{\emph{#1}}
+\fi
+
+%---------------------------------------------------------------
+% Cấu hình trang
+\RequirePackage[a4paper,verbose,
+                tmargin=2cm,bmargin=2cm,
+                lmargin=2.5cm,rmargin=1.5cm]{geometry}
+\setlength{\parskip}{\smallskipamount}
+\setlength{\parindent}{0pt}
+\RequirePackage{setspace}
+\onehalfspacing
+
+%---------------------------------------------------------------
+% Định dạng font và ngôn ngữ
+\RequirePackage[T5]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[vietnamese]{babel}
+
+%---------------------------------------------------------------
+% Gói cần thiết
+\RequirePackage{
+  amsmath,
+  % amssymb, % tránh nạp trùng
+  amsthm,
+  array,
+  bbm,
+  commath,
+  gensymb,
+  graphicx,
+  mathrsfs,
+  mathtools,
+  nicematrix,
+  pgfplots,
+  tcolorbox,
+  wrapfig,
+  xcolor,
+  multicol,
+  physics
+}
+
+% Chỉ nạp amssymb nếu chưa có
+\@ifpackageloaded{amssymb}{}{\RequirePackage{amssymb}}
+
+% TikZ và các thư viện
+\RequirePackage{tikz}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+%---------------------------------------------------------------
+% Liên kết và siêu liên kết
+\RequirePackage{hyperref}
+\hypersetup{
+  unicode=true,
+  pdfusetitle=true,
+  bookmarks=true,
+  bookmarksopen=false,
+  pdfborder={0 0 1},
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=red,
+  citecolor=green
+}
+
+%---------------------------------------------------------------
+% Định nghĩa các lệnh toán học thường dùng
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\LL}{\mathbb{L}}
+
+% Toán tử
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\pid}{PID}
+\DeclareMathOperator{\ufd}{UFD}
+\DeclareMathOperator{\Char}{Char}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\id}{Id}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Isom}{Isom}
+% \DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rel}{rel}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\dist}{dist}
+
+%---------------------------------------------------------------
+% Môi trường định lý
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{\textbf{Định lý}}[section]
+\newtheorem{lemma}[theorem]{\textbf{Bổ đề}}
+\newtheorem{corollary}[theorem]{\textbf{Hệ quả}}
+\newtheorem{proposition}[theorem]{\textbf{Mệnh đề}}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{\textbf{Định nghĩa}}
+\newtheorem{example}[theorem]{\textbf{Ví dụ}}
+\newtheorem{exercise}{\textbf{Bài tập}}
+\newtheorem*{remark}{\textbf{Lưu ý}}
+\newtheorem{question}[theorem]{\textbf{Câu hỏi}}
+\newtheorem*{solution}{\textbf{Lời giải}}
+
+%---------------------------------------------------------------
+% Tên tiếng Việt cho các môi trường
+\providecommand{\theoremname}{\textbf{Định lý}}
+\providecommand{\definitionname}{\textbf{Định nghĩa}}
+\providecommand{\propositionname}{\textbf{Mệnh đề}}
+\providecommand{\lemmaname}{\textbf{Bổ đề}}
+\providecommand{\corollaryname}{\textbf{Hệ quả}}
+\providecommand{\examplename}{\textbf{Ví dụ}}
+\providecommand{\remarkname}{\textbf{Lưu ý}}
+\providecommand{\questionname}{\textbf{Câu hỏi}}
+\providecommand{\exercisename}{\textbf{Bài tập}}
+\providecommand{\solutionname}{\textbf{Lời giải}}
+\providecommand{\proofname}{\textbf{Chứng minh}}
+
+% Kết thúc gói
+\endinput
